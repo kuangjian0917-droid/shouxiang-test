@@ -3,44 +3,159 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>掌纹性格图鉴 · 传统文化科普趣味测试</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d0b08;color:#e8dcc0;font-family:"Noto Serif SC",serif}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}.hero{text-align:center;padding:32px 10px 8px}
-.hero .sub{color:#c9a227;letter-spacing:.35em;font-size:13px}
-h1{font-size:40px;margin:12px 0 6px;background:linear-gradient(180deg,#f3d27a,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#b8a888;line-height:1.7}.card{background:#171310;border:1px solid #3a2f1c;border-radius:14px;padding:20px;margin:18px 0}
-label{display:block;margin:12px 0 6px;color:#c9a227;font-size:14px}
-input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #4a3d24;background:#0d0b08;color:#e8dcc0;font-size:16px}
-button{width:100%;padding:15px;margin-top:14px;border:0;border-radius:10px;background:linear-gradient(180deg,#e3bc4e,#b8912a);color:#1a1408;font-size:17px;font-weight:700;cursor:pointer}
-button.ghost{background:transparent;border:1px solid #c9a227;color:#c9a227}
-button:disabled{opacity:.45;cursor:default}
-h2{color:#f3d27a;border-left:4px solid #c9a227;padding-left:10px;font-size:20px}
-h3{color:#e3bc4e;font-size:16px;margin:18px 0 8px}
-p{line-height:1.85;color:#d8cba8}.note{font-size:13px;color:#8a7a5c;line-height:1.7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#e9dcbc;font-family:"Noto Serif SC","Songti SC","STSong",serif;
+background:
+ radial-gradient(900px 520px at 50% -8%,rgba(212,175,55,.20),transparent 60%),
+ radial-gradient(700px 500px at 88% 30%,rgba(38,58,120,.35),transparent 65%),
+ radial-gradient(700px 600px at 8% 72%,rgba(212,175,55,.08),transparent 60%),
+ linear-gradient(180deg,#070d22 0%,#050914 45%,#03060f 100%);
+background-attachment:fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.85;
+background-image:
+ radial-gradient(1.5px 1.5px at 12% 18%,#f3d27a 50%,transparent 51%),
+ radial-gradient(1px 1px at 82% 12%,#fff3cf 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 68% 34%,#f3d27a 50%,transparent 51%),
+ radial-gradient(1px 1px at 26% 46%,#d9c58a 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 92% 58%,#f3d27a 50%,transparent 51%),
+ radial-gradient(1px 1px at 6% 76%,#fff3cf 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 44% 86%,#f3d27a 50%,transparent 51%),
+ radial-gradient(1px 1px at 58% 8%,#d9c58a 50%,transparent 51%),
+ radial-gradient(1px 1px at 34% 64%,#fff3cf 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 76% 92%,#f3d27a 50%,transparent 51%)}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:14px 14px 60px}
+/* ===== 首屏:与笔记封面同构图 ===== */
+.hero{position:relative;text-align:center;padding:30px 18px 26px;border-radius:22px;overflow:hidden;
+background:
+ radial-gradient(560px 360px at 50% 6%,rgba(212,175,55,.22),transparent 62%),
+ radial-gradient(500px 420px at 90% 90%,rgba(38,58,120,.40),transparent 65%),
+ linear-gradient(180deg,#0b1430 0%,#060c20 55%,#04081a 100%);
+border:2px solid #c9a227;
+box-shadow:inset 0 0 0 1px rgba(243,210,122,.35),inset 0 0 60px rgba(0,0,0,.55),0 18px 44px rgba(0,0,0,.55)}
+.hero::before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,162,39,.75);border-radius:16px;pointer-events:none}
+.hero .sub{position:relative;color:#e8cf8f;letter-spacing:.42em;text-indent:.42em;font-size:15px;margin-top:6px}
+.hand-art{position:relative;display:block;width:min(300px,72vw);margin:10px auto 2px;
+filter:drop-shadow(0 0 10px rgba(212,175,55,.35)) drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.hero .pill{position:relative;display:inline-block;margin:8px auto 4px;padding:8px 26px;border:1.5px solid #c9a227;border-radius:99px;
+color:#f0dfae;font-size:16px;letter-spacing:.08em;background:rgba(10,18,42,.55);
+box-shadow:inset 0 1px 0 rgba(243,210,122,.4),0 6px 16px rgba(0,0,0,.45);text-decoration:none}
+h1{position:relative;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:900;
+font-size:clamp(44px,11.5vw,72px);line-height:1.12;letter-spacing:.02em;margin:14px 0 4px;
+background:linear-gradient(180deg,#fff6d8 0%,#f7dd8e 30%,#e9c258 48%,#9a7420 62%,#d9b64a 78%,#f3d27a 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+-webkit-text-stroke:1px rgba(90,64,10,.55);
+filter:drop-shadow(0 2px 0 #6e5212) drop-shadow(0 4px 0 rgba(58,42,6,.9)) drop-shadow(0 9px 14px rgba(0,0,0,.65))}
+.hero .ask{position:relative;color:#f4ecd8;font-size:clamp(20px,5.4vw,28px);letter-spacing:.14em;margin:6px 0 20px;
+text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.features{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 2px}
+.feat{border:1.5px solid #c9a227;border-radius:12px;padding:16px 4px 13px;
+background:linear-gradient(180deg,rgba(24,36,74,.92),rgba(8,14,34,.95));
+box-shadow:inset 0 1px 0 rgba(243,210,122,.45),inset 0 -12px 22px rgba(0,0,0,.45),0 10px 20px rgba(0,0,0,.5)}
+.feat b{display:block;font-size:clamp(15px,4vw,23px);letter-spacing:.02em;white-space:nowrap;
+background:linear-gradient(180deg,#fff2c8,#e9c258 55%,#a87f24);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 2px 2px rgba(0,0,0,.65))}
+.feat span{display:block;margin-top:7px;color:#cbbd94;font-size:clamp(11px,2.9vw,15px);letter-spacing:.02em;white-space:nowrap}
+.hero .foot{position:relative;margin-top:20px;color:#b7a67e;font-size:13px;letter-spacing:.22em;text-indent:.22em}
+.hero .cta{position:relative;display:block;margin:18px 2px 4px;padding:16px;border-radius:13px;text-decoration:none;
+font-size:19px;font-weight:800;letter-spacing:.3em;text-indent:.3em;color:#241a05;
+background:linear-gradient(180deg,#ffeeb8 0%,#f0cd6a 38%,#c9a227 72%,#9a7420 100%);
+border:1px solid #f3d27a;
+box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(90,64,10,.55),0 6px 0 #5d460e,0 16px 28px rgba(0,0,0,.55)}
+.hero .cta:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 2px 0 #5d460e,0 8px 16px rgba(0,0,0,.5)}
+.hero p{position:relative;color:#c4b48c;line-height:1.75;font-size:14px;margin:14px 8px 2px}
+/* ===== 报告/功能卡:同一视觉系统 ===== */
+.card{position:relative;border-radius:18px;padding:24px 20px;margin:20px 0;
+background:linear-gradient(180deg,rgba(20,30,64,.94),rgba(7,12,30,.97));
+border:1.5px solid rgba(201,162,39,.85);
+box-shadow:inset 0 0 0 1px rgba(243,210,122,.22),inset 0 1px 0 rgba(243,210,122,.35),0 16px 36px rgba(0,0,0,.55)}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,39,.32);border-radius:13px;pointer-events:none}
+.card>*{position:relative}
+label{display:block;margin:16px 0 7px;color:#e8cf8f;font-size:14px;letter-spacing:.12em}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(201,162,39,.65);
+background:linear-gradient(180deg,#0a1229,#060b1e);color:#f0dfae;font-size:16px;font-family:inherit;
+box-shadow:inset 0 3px 10px rgba(0,0,0,.6),inset 0 -1px 0 rgba(243,210,122,.25)}
+input::placeholder{color:#8a7a55}
+button{width:100%;padding:16px;margin-top:16px;border:1px solid #f3d27a;border-radius:13px;cursor:pointer;
+background:linear-gradient(180deg,#ffeeb8 0%,#f0cd6a 38%,#c9a227 72%,#9a7420 100%);
+color:#241a05;font-size:18px;font-weight:800;letter-spacing:.18em;text-indent:.18em;font-family:inherit;
+box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(90,64,10,.55),0 6px 0 #5d460e,0 16px 28px rgba(0,0,0,.55)}
+button:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 2px 0 #5d460e,0 8px 16px rgba(0,0,0,.5)}
+button.ghost{background:linear-gradient(180deg,rgba(24,36,74,.9),rgba(8,14,34,.95));color:#f0dfae;border:1.5px solid #c9a227;
+box-shadow:inset 0 1px 0 rgba(243,210,122,.45),0 6px 0 #3d2f0a,0 14px 24px rgba(0,0,0,.5)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+h2{font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-size:25px;letter-spacing:.06em;margin:8px 0 14px;padding-left:14px;
+border-left:5px solid #c9a227;
+background:linear-gradient(180deg,#fff2c8,#e9c258 55%,#a87f24);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+h3{color:#f0cd6a;font-size:17px;letter-spacing:.1em;margin:20px 0 9px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+p{line-height:1.9;color:#ddd0ab}.note{font-size:13px;color:#a08c5f;line-height:1.75}
 .locked{filter:blur(5px);pointer-events:none;user-select:none}
-.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}.bar span{width:86px;color:#c9a227;flex:none}
-.track{flex:1;height:11px;background:#2a2114;border-radius:6px}.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#b8912a,#f3d27a)}
-.frame{position:relative;display:none;margin-top:12px;border-radius:10px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.bar span{width:86px;color:#e8cf8f;flex:none}
+.bar b{color:#f7dd8e}
+.track{flex:1;height:12px;background:#131d3d;border:1px solid rgba(201,162,39,.4);border-radius:7px;
+box-shadow:inset 0 3px 7px rgba(0,0,0,.75)}
+.fill{height:100%;border-radius:6px;background:linear-gradient(180deg,#ffeeb8,#e9c258 55%,#9a7420);
+box-shadow:0 0 10px rgba(233,194,88,.55),inset 0 1px 0 rgba(255,255,255,.8)}
+.frame{position:relative;display:none;margin-top:12px;border-radius:14px;overflow:hidden;border:1.5px solid #c9a227;
+box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(243,210,122,.4)}
 .frame img{width:100%;display:block}
-.frame .guide{position:absolute;inset:4% 14%;border:2px dashed rgba(243,210,122,.85);border-radius:46% 46% 38% 38%/30% 30% 22% 22%;pointer-events:none}
-.frame .gtag{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:rgba(20,14,6,.75);color:#f3d27a;font-size:12px;padding:3px 12px;border-radius:99px}
+.frame .guide{position:absolute;inset:4% 14%;border:2px dashed rgba(243,210,122,.9);border-radius:46% 46% 38% 38%/30% 30% 22% 22%;pointer-events:none}
+.frame .gtag{position:absolute;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;
+background:rgba(6,10,26,.82);border:1px solid rgba(201,162,39,.7);color:#f3d27a;font-size:12px;padding:4px 14px;border-radius:99px}
 #quality{margin-top:10px;font-size:14px;line-height:1.8}
-#quality .bad{color:#e89a7a}#quality .good{color:#a8d89a}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 4px}
-.opt{border:1px solid #4a3d24;border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;font-size:13px;color:#d8cba8;background:#100d09}
-.opt svg{display:block;margin:0 auto 4px}
-.opt.sel{border-color:#e3bc4e;background:#241b0e;color:#f3d27a}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #2e2517;padding:8px 6px;text-align:left;vertical-align:top}
-th{color:#c9a227;font-weight:600}details{margin:8px 0;font-size:13px;color:#b8a888;line-height:1.8}
-summary{cursor:pointer;color:#e3bc4e}
-.dlrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dlrow img{width:100%;border-radius:10px;border:1px solid #3a2f1c;display:none;margin-top:10px}
+#quality .bad{color:#f0a58a}#quality .good{color:#b5e3a2}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px;margin:6px 0 4px}
+.opt{border:1.5px solid rgba(201,162,39,.55);border-radius:12px;padding:9px 4px;text-align:center;cursor:pointer;
+font-size:13px;color:#ddd0ab;background:linear-gradient(180deg,rgba(24,36,74,.92),rgba(8,14,34,.96));
+box-shadow:inset 0 1px 0 rgba(243,210,122,.35),0 8px 16px rgba(0,0,0,.45)}
+.opt svg{display:block;margin:0 auto 5px}
+.opt.sel{border-color:#f3d27a;color:#ffeeb8;
+background:linear-gradient(180deg,rgba(74,56,16,.95),rgba(32,24,6,.97));
+box-shadow:inset 0 1px 0 rgba(255,238,184,.6),0 0 0 1px rgba(243,210,122,.5),0 10px 22px rgba(0,0,0,.55)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid rgba(201,162,39,.28);padding:9px 6px;text-align:left;vertical-align:top;color:#ddd0ab}
+th{color:#f0cd6a;font-weight:700;letter-spacing:.08em}td b{color:#f7dd8e}
+details{margin:8px 0;font-size:13px;color:#b7a67e;line-height:1.85}
+summary{cursor:pointer;color:#f0cd6a}
+.dlrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlrow img{width:100%;border-radius:12px;border:1.5px solid #c9a227;display:none;margin-top:12px;
+box-shadow:0 16px 34px rgba(0,0,0,.6),inset 0 0 0 1px rgba(243,210,122,.4)}
 .kw{display:inline-block;border:1px solid #c9a227;color:#f3d27a;border-radius:99px;padding:3px 12px;margin:3px;font-size:13px}
-@media(max-width:520px){h1{font-size:32px}.dlrow{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:10px 10px 56px}.hero{padding:26px 12px 22px}
+.features{gap:7px}.feat{padding:13px 2px 11px;border-radius:10px}
+.dlrow{grid-template-columns:1fr}.card{padding:22px 16px}}
 </style></head><body><div class="wrap">
-<div class="hero"><div class="sub">传 统 文 化 · 性 格 图 鉴</div><h1>掌纹性格图鉴</h1>
-<p>拍一张手掌，看掌型五行、九大丘位与十一线条，生成性格图鉴长图，<br>再看看你最像古代哪个人。照片只在浏览器本地分析，不上传。</p></div>
+<div class="hero"><div class="sub">传统文化 · 趣味测试</div>
+<svg class="hand-art" viewBox="0 0 300 330" fill="none" aria-label="金线手掌">
+<g stroke="#d9b64a" stroke-width="4" stroke-linecap="round">
+<rect x="104" y="52" width="24" height="118" rx="12"/>
+<rect x="140" y="26" width="24" height="146" rx="12"/>
+<rect x="176" y="38" width="24" height="134" rx="12"/>
+<rect x="212" y="66" width="22" height="106" rx="11"/>
+<path d="M96 300 V196 Q96 162 130 162 H212 Q246 162 246 196 V262 Q246 300 208 300 Z"/>
+<path d="M100 252 L44 178 Q34 164 48 154 Q62 144 74 158 L118 218"/>
+<path d="M42 168 L66 152"/>
+</g>
+<path d="M112 196 Q172 168 234 198" stroke="#e05252" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M104 220 L228 244" stroke="#6ea8e8" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M150 176 Q104 238 132 316" stroke="#d9b64a" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M182 182 V292" stroke="#c98a3a" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>
+<a class="pill" href="#start">拍一张手掌，看掌型与线条</a>
+<h1>掌纹性格图鉴</h1>
+<div class="ask">你的掌型是哪一种？</div>
+<div class="features">
+<div class="feat"><b>九大丘位</b><span>分区强度</span></div>
+<div class="feat"><b>十一线全谱</b><span>逐线科普</span></div>
+<div class="feat"><b>六维性格</b><span>雷达分布</span></div>
+<div class="feat"><b>双图下载</b><span>长图加人物卡</span></div>
+</div>
+<a class="cta" href="#start">立即测试</a>
+<p>拍一张手掌，看掌型五行、九大丘位与十一线条，生成性格图鉴长图，再看看你最像古代哪个人。照片只在浏览器本地分析，不上传。</p>
+<div class="foot">传统文化科普 · 性格趣味探索 · 仅供娱乐参考</div></div>
 
-<div class="card"><h2>第一步 · 拍手掌</h2>
+<div class="card" id="start"><h2>第一步 · 拍手掌</h2>
 <p class="note">掌心正对镜头、五指自然张开、光线均匀，整只手放进虚线框内（五指与掌根都露出来），背景选纯色。拍完会自动检测清晰度与光线，不合格会提示重拍。</p>
 <label>哪只手</label><select id="hand"><option>右手</option><option>左手</option></select>
 <label>拍照 / 上传</label>
@@ -100,8 +215,8 @@ function buildOpts(){
   sel[L[0]]=L[2][0][0];
   return '<label>'+L[1]+'</label><div class="opts" data-line="'+L[0]+'">'+L[2].map(function(o,i){
    return '<div class="opt'+(i===0?' sel':'')+'" data-v="'+o[0]+'"><svg width="62" height="66" viewBox="0 0 120 124">'
-   +'<rect x="18" y="26" width="84" height="88" rx="20" fill="#1d160d" stroke="#4a3d24"/>'
-   +'<path d="M30,28 v-12 M52,26 v-16 M74,26 v-15 M94,28 v-11" stroke="#4a3d24" stroke-width="7" stroke-linecap="round"/>'
+   +'<rect x="18" y="26" width="84" height="88" rx="20" fill="#101a3a" stroke="#8a6f2a"/>'
+   +'<path d="M30,28 v-12 M52,26 v-16 M74,26 v-15 M94,28 v-11" stroke="#8a6f2a" stroke-width="7" stroke-linecap="round"/>'
    +linePath(L[0],o[0])+'</svg>'+o[1]+'</div>';}).join('')+'</div>';}).join('');
  document.querySelectorAll('.opts').forEach(function(box){
   box.querySelectorAll('.opt').forEach(function(el){el.onclick=function(){
@@ -124,12 +239,12 @@ function strength(v){return v>=14?'清晰':v>=7?'中等':'偏淡';}
 function barsHTML(obj,names,max){
  return Object.keys(obj).map(function(k){var v=obj[k].mean;
   return '<div class="bar"><span>'+names[k]+'</span><div class="track"><div class="fill" style="width:'
-  +Math.min(100,v/max*100)+'%"></div></div><b>'+v+'</b><span style="width:auto;color:#8a7a5c">'+strength(v)+'</span></div>';}).join('');}
+  +Math.min(100,v/max*100)+'%"></div></div><b>'+v+'</b><span style="width:auto;color:#a08c5f">'+strength(v)+'</span></div>';}).join('');}
 function render(){
  var m=metrics;
  var dimBars=Object.keys(DIMS).map(function(k){
   return '<div class="bar"><span>'+DIMS[k]+'</span><div class="track"><div class="fill" style="width:'
-  +scores[k]+'%"></div></div><b>'+scores[k]+'</b><span style="width:auto;color:#8a7a5c">'+tier(scores[k])+'</span></div>'
+  +scores[k]+'%"></div></div><b>'+scores[k]+'</b><span style="width:auto;color:#a08c5f">'+tier(scores[k])+'</span></div>'
   +'<details><summary>'+DIMS[k]+'评分构成</summary>'+detail.breakdown[k].parts.map(function(p){
     return p.label+'：贡献 '+(p.contrib>=0?'+':'')+p.contrib+' 分';}).join('<br>')
   +'<br>公式：'+detail.breakdown[k].formula+'（同图同选，结果可复现）</details>';}).join('');
@@ -258,39 +373,62 @@ function wrapText(c,text,X,Y,maxW,lh,maxLines){var line='',lines=[];
  if(line)lines.push(line);lines=lines.slice(0,maxLines||99);
  lines.forEach(function(L,i){c.fillText(L,X,Y+i*lh);});return lines.length;}
 function paperBg(c,W,H){
- var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f6ecd4');g.addColorStop(.5,'#efe0c2');g.addColorStop(1,'#f3e7cd');
+ var g=c.createRadialGradient(W/2,-H*0.08,80,W/2,H*0.42,H*0.95);
+ g.addColorStop(0,'#1a2650');g.addColorStop(.42,'#0a1230');g.addColorStop(1,'#03060f');
  c.fillStyle=g;c.fillRect(0,0,W,H);
  var seed=42;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
- c.fillStyle='rgba(150,120,70,0.10)';
- for(var i=0;i<800;i++)c.fillRect(rnd()*W,rnd()*H,2,2);
- c.strokeStyle='#5d4023';c.lineWidth=5;c.strokeRect(18,18,W-36,H-36);
- c.strokeStyle='#a8822c';c.lineWidth=1.6;c.strokeRect(30,30,W-60,H-60);}
+ for(var i=0;i<340;i++){var sx=rnd()*W,sy=rnd()*H,sr=rnd()*1.9+0.6;
+  c.fillStyle=rnd()>0.72?'rgba(243,210,122,0.9)':'rgba(233,220,188,0.55)';
+  c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();
+  if(rnd()>0.93){c.strokeStyle='rgba(243,210,122,0.75)';c.lineWidth=1.6;
+   c.beginPath();c.moveTo(sx-7,sy);c.lineTo(sx+7,sy);c.moveTo(sx,sy-7);c.lineTo(sx,sy+7);c.stroke();}}
+ c.save();c.shadowColor='rgba(212,175,55,0.45)';c.shadowBlur=16;
+ c.strokeStyle='#c9a227';c.lineWidth=4;c.strokeRect(18,18,W-36,H-36);c.restore();
+ c.strokeStyle='rgba(243,210,122,0.8)';c.lineWidth=1.6;c.strokeRect(30,30,W-60,H-60);}
+function goldText(c,text,X,Y,font){
+ c.save();c.font=font;c.textAlign='center';
+ c.fillStyle='rgba(46,32,4,0.95)';
+ c.fillText(text,X,Y+5);c.fillText(text,X,Y+9);
+ c.shadowColor='rgba(0,0,0,0.75)';c.shadowBlur=14;c.shadowOffsetY=10;
+ var w=c.measureText(text).width;
+ var g=c.createLinearGradient(0,Y-parseInt(font)*0.92,0,Y+parseInt(font)*0.16);
+ g.addColorStop(0,'#fff6d8');g.addColorStop(.32,'#f7dd8e');g.addColorStop(.52,'#e9c258');
+ g.addColorStop(.68,'#9a7420');g.addColorStop(.84,'#d9b64a');g.addColorStop(1,'#f3d27a');
+ c.fillStyle=g;c.fillText(text,X,Y);
+ c.shadowBlur=0;c.shadowOffsetY=0;c.strokeStyle='rgba(90,64,10,0.5)';c.lineWidth=1;
+ c.strokeText(text,X,Y);c.restore();}
 function boxTitle(c,text,cx,Y){c.save();c.font='700 26px "Noto Serif SC",serif';
- var w=c.measureText(text).width+56;c.fillStyle='#4a3520';rr(c,cx-w/2,Y-32,w,44,8);c.fill();
- c.fillStyle='#f3d27a';c.textAlign='center';c.fillText('◇ '+text+' ◇',cx,Y);c.restore();}
-function panel(c,X,Y,W,H){c.save();rr(c,X,Y,W,H,10);c.fillStyle='rgba(255,251,238,0.62)';c.fill();
- c.strokeStyle='#8a6a3b';c.lineWidth=2;c.stroke();c.restore();}
+ var w=c.measureText(text).width+64;
+ var g=c.createLinearGradient(0,Y-34,0,Y+14);g.addColorStop(0,'#22315f');g.addColorStop(1,'#0a1230');
+ c.shadowColor='rgba(0,0,0,0.6)';c.shadowBlur=12;c.shadowOffsetY=5;
+ rr(c,cx-w/2,Y-34,w,46,10);c.fillStyle=g;c.fill();
+ c.shadowBlur=0;c.shadowOffsetY=0;c.strokeStyle='#c9a227';c.lineWidth=2;rr(c,cx-w/2,Y-34,w,46,10);c.stroke();
+ c.fillStyle='#f7dd8e';c.textAlign='center';c.fillText('◇ '+text+' ◇',cx,Y);c.restore();}
+function panel(c,X,Y,W,H){c.save();c.shadowColor='rgba(0,0,0,0.55)';c.shadowBlur=18;c.shadowOffsetY=8;
+ var g=c.createLinearGradient(0,Y,0,Y+H);g.addColorStop(0,'rgba(26,38,80,0.92)');g.addColorStop(1,'rgba(7,12,30,0.95)');
+ rr(c,X,Y,W,H,12);c.fillStyle=g;c.fill();
+ c.shadowBlur=0;c.shadowOffsetY=0;c.strokeStyle='rgba(201,162,39,0.9)';c.lineWidth=2;rr(c,X,Y,W,H,12);c.stroke();
+ c.strokeStyle='rgba(243,210,122,0.28)';c.lineWidth=1;rr(c,X+6,Y+6,W-12,H-12,9);c.stroke();c.restore();}
 function watermark(c,W,H,text){
  c.save();c.translate(W/2,H/2);c.rotate(-0.42);
- c.font='700 52px "Noto Serif SC",serif';c.fillStyle='rgba(140,100,40,0.20)';c.textAlign='center';
+ c.font='700 52px "Noto Serif SC",serif';c.fillStyle='rgba(243,210,122,0.16)';c.textAlign='center';
  for(var wy=-700;wy<=700;wy+=230)c.fillText(text,0,wy);c.restore();}
 // ===== 长图图鉴 1080x1800 =====
 function drawPoster(scale,free){
  var W=1080,H=1800,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
  var c=cv.getContext('2d');c.scale(scale,scale);paperBg(c,W,H);
- var ink='#3b2a18',brown='#6b4a26',gold='#a8822c',red='#a63a2e',m=metrics;
+ var ink='#f0dfae',brown='#c9a86a',gold='#d4af37',red='#a63a2e',m=metrics;
  c.fillStyle=red;rr(c,58,52,52,118,6);c.fill();
  c.fillStyle='#f7ead0';c.font='700 25px "Noto Serif SC",serif';c.textAlign='center';
  '传统文化'.split('').forEach(function(ch,i){c.fillText(ch,84,84+i*28);});
- c.fillStyle=ink;c.font='900 88px "STKaiti","KaiTi","Noto Serif SC",serif';
- c.fillText('掌纹性格图鉴',W/2+30,126);
- c.fillStyle='#4a3520';rr(c,W/2-215,146,490,42,21);c.fill();
+ goldText(c,'掌纹性格图鉴',W/2+30,130,'900 92px "STKaiti","KaiTi","Noto Serif SC",serif');
+ c.fillStyle='rgba(10,18,42,0.85)';rr(c,W/2-215,146,490,42,21);c.fill();c.strokeStyle='#c9a227';c.lineWidth=1.6;rr(c,W/2-215,146,490,42,21);c.stroke();
  c.fillStyle='#f3d27a';c.font='26px "Noto Serif SC",serif';
  c.fillText('· 传 统 文 化 科 普 · 性 格 趣 味 探 索 ·',W/2+30,176);
  // 左:掌纹标注
  boxTitle(c,'掌纹标注图',298,232);panel(c,48,252,500,500);
  var px=64,py=268,pw=468,ph=468;
- c.save();rr(c,px,py,pw,ph,8);c.clip();c.fillStyle='#e7d7b4';c.fillRect(px,py,pw,ph);
+ c.save();rr(c,px,py,pw,ph,8);c.clip();c.fillStyle='#16224a';c.fillRect(px,py,pw,ph);
  var src=window._palmSource,tx=px,ty=py,tw=pw,th=ph;
  if(src){var s=Math.min(pw/src.width,ph/src.height);tw=src.width*s;th=src.height*s;
   tx=px+(pw-tw)/2;ty=py+(ph-th)/2;c.drawImage(src,tx,ty,tw,th);}
@@ -312,14 +450,14 @@ function drawPoster(scale,free){
   c.fillStyle=L[1];rr(c,lx-lw/2,ly-19,lw,38,6);c.fill();
   c.fillStyle='#fff8ea';c.textAlign='center';c.fillText(L[0],lx,ly+8);});
  c.restore();
- c.fillStyle='#7a6440';c.font='18px "Noto Serif SC",serif';c.textAlign='center';
+ c.fillStyle='#a98f5f';c.font='18px "Noto Serif SC",serif';c.textAlign='center';
  c.fillText('标注线按掌框分区绘制，为位置示意',298,778);
  // 右:掌型五行+判据
  boxTitle(c,'掌型五行',802,232);panel(c,572,252,460,210);
  c.textAlign='left';c.fillStyle=ink;c.font='23px "Noto Serif SC",serif';
  c.fillText('属'+m.element+'形手 · 宽高比 '+m.palm.aspect,600,298);
  c.fillText('中三指均长比 '+m.fingerAvg,600,336);
- c.font='20px "Noto Serif SC",serif';c.fillStyle='#54401f';
+ c.font='20px "Noto Serif SC",serif';c.fillStyle='#d8c69a';
  wrapText(c,ELDESC[m.element],600,374,300,28,3);
  c.fillStyle={木:'#3f7a3a',火:'#b04a32',土:'#9a742f',金:'#8a8578',水:'#33566e'}[m.element];
  c.font='900 76px "STKaiti","KaiTi",serif';c.textAlign='center';c.fillText(m.element,962,388);
@@ -329,16 +467,16 @@ function drawPoster(scale,free){
  Object.keys(m.mounds).forEach(function(k,i){
   var X=596+(i%2)*228,Y=yy+Math.floor(i/2)*40;
   c.fillStyle=ink;c.font='21px "Noto Serif SC",serif';c.fillText(m.mounds[k].name,X,Y);
-  c.fillStyle='#e3d3ac';rr(c,X+86,Y-16,86,12,6);c.fill();
-  c.fillStyle=gold;rr(c,X+86,Y-16,Math.min(86,m.mounds[k].mean/28*86),12,6);c.fill();
-  c.fillStyle=brown;c.font='19px "Noto Serif SC",serif';c.fillText(m.mounds[k].mean,X+178,Y);});
+  c.fillStyle='#26304d';rr(c,X+92,Y-16,62,12,6);c.fill();
+  c.fillStyle=gold;rr(c,X+92,Y-16,Math.min(62,m.mounds[k].mean/28*62),12,6);c.fill();
+  c.fillStyle=brown;c.font='17px "Noto Serif SC",serif';c.fillText(m.mounds[k].mean,X+160,Y);});
  // 逐线解析
  boxTitle(c,'逐线解析',298,812);panel(c,48,832,500,470);
  yy=876;
  Object.keys(m.lines).forEach(function(k){
   c.textAlign='left';c.fillStyle=ink;c.font='700 21px "Noto Serif SC",serif';
   c.fillText(m.lines[k].name,76,yy);
-  c.font='20px "Noto Serif SC",serif';c.fillStyle='#54401f';
+  c.font='20px "Noto Serif SC",serif';c.fillStyle='#d8c69a';
   c.fillText('强度'+m.lines[k].mean+'·'+strength(m.lines[k].mean)+' 自选:'+(SELNAME[sel[k]]||'—'),196,yy);
   yy+=42;});
  // 右:六维
@@ -347,35 +485,36 @@ function drawPoster(scale,free){
  Object.keys(DIMS).forEach(function(k){
   c.textAlign='left';c.fillStyle=ink;c.font='700 23px "Noto Serif SC",serif';
   c.fillText(DIMS[k],600,yy);
-  c.fillStyle='#e3d3ac';rr(c,690,yy-18,240,15,7);c.fill();
+  c.fillStyle='#26304d';rr(c,690,yy-18,240,15,7);c.fill();
   c.fillStyle=gold;rr(c,690,yy-18,scores[k]/100*240,15,7);c.fill();
   c.fillStyle=brown;c.fillText(scores[k]+' '+tier(scores[k]),942,yy);
   yy+=62;});
- c.font='20px "Noto Serif SC",serif';c.fillStyle='#54401f';c.textAlign='left';
+ c.font='20px "Noto Serif SC",serif';c.fillStyle='#d8c69a';c.textAlign='left';
  wrapText(c,'评分构成可在报告页展开查看,同图同选可复现。',600,yy+6,400,28,2);
  // 年龄刻度+建议
  boxTitle(c,'年龄刻度与生活建议',540,1352);panel(c,48,1372,984,300);
  var ages=Shouxiang.ageScale(m,sel);
  c.strokeStyle=gold;c.lineWidth=3;c.beginPath();c.moveTo(100,1462);c.lineTo(980,1462);c.stroke();
  ages.nodes.forEach(function(n,i){var X=130+i*205;
-  c.fillStyle='#f6ecd4';c.beginPath();c.arc(X,1462,12,0,7);c.fill();
+  c.fillStyle='#0a1230';c.beginPath();c.arc(X,1462,12,0,7);c.fill();
   c.strokeStyle=brown;c.lineWidth=3;c.stroke();
   c.fillStyle=ink;c.font='700 25px "Noto Serif SC",serif';c.textAlign='center';
   c.fillText(n.age+'岁',X,1442);
-  c.font='19px "Noto Serif SC",serif';c.fillStyle='#54401f';
+  c.font='19px "Noto Serif SC",serif';c.fillStyle='#d8c69a';
   var parts=n.label.split('·');c.fillText(parts[0],X,1498);c.fillText(parts[1]||'',X,1522);});
  c.textAlign='left';c.fillStyle=ink;c.font='21px "Noto Serif SC",serif';
  wrapText(c,'建议:把最突出的一维用在工作与关系里,待开发的一维拆成小习惯;规律作息、定期活动手腕与肩颈。'
   +ages.note+'。',76,1576,920,30,3);
  c.textAlign='center';c.fillStyle=ink;c.font='700 30px "STKaiti","KaiTi",serif';
  c.fillText('相由心生 · 海棠图鉴',540,1726);
- c.font='17px "Noto Serif SC",serif';c.fillStyle='#8a7450';
+ c.font='17px "Noto Serif SC",serif';c.fillStyle='#9a8455';
  c.fillText('传统文化科普与性格趣味探索 · 指标来自照片线条分区与自选形态 · 不作决策依据',540,1764);
  if(free){watermark(c,W,H,'海棠图鉴 · 完整版解锁');
   var fg=c.createLinearGradient(0,1050,0,H);
-  fg.addColorStop(0,'rgba(246,236,212,0)');fg.addColorStop(0.3,'rgba(246,236,212,0.93)');
-  fg.addColorStop(1,'rgba(246,236,212,0.97)');c.fillStyle=fg;c.fillRect(30,1050,W-60,H-1080);
-  c.fillStyle='#4a3520';rr(c,W/2-330,1260,660,140,14);c.fill();
+  fg.addColorStop(0,'rgba(4,8,22,0)');fg.addColorStop(0.3,'rgba(4,8,22,0.93)');
+  fg.addColorStop(1,'rgba(4,8,22,0.97)');c.fillStyle=fg;c.fillRect(30,1050,W-60,H-1080);
+  c.fillStyle='#0d1736';rr(c,W/2-330,1260,660,140,14);c.fill();
+  c.strokeStyle='#c9a227';c.lineWidth=2;rr(c,W/2-330,1260,660,140,14);c.stroke();
   c.fillStyle='#f3d27a';c.font='700 34px "Noto Serif SC",serif';c.textAlign='center';
   c.fillText('完整版长图已锁定',W/2,1318);
   c.font='23px "Noto Serif SC",serif';c.fillStyle='#f7ead0';
@@ -386,16 +525,16 @@ function drawFigure(c,cx,top,p){
  // 国风人物剪影:冠帽/发髻+长袍+纹样,按人物色与信物变化(原创示意,非肖像复刻)
  c.save();c.translate(cx,top);
  c.fillStyle=p.color;
- c.beginPath();c.arc(0,0,196,0,7);c.fillStyle='rgba(255,251,238,0.55)';c.fill();
- c.strokeStyle=p.color;c.lineWidth=4;c.stroke();
- c.strokeStyle='rgba(168,130,44,0.5)';c.lineWidth=2;
+ c.beginPath();c.arc(0,0,196,0,7);c.fillStyle='rgba(18,28,62,0.9)';c.fill();
+ c.strokeStyle='#c9a227';c.lineWidth=4;c.shadowColor='rgba(212,175,55,0.5)';c.shadowBlur=18;c.stroke();c.shadowBlur=0;
+ c.strokeStyle='rgba(212,175,55,0.55)';c.lineWidth=2;
  for(var i=0;i<24;i++){var a=i*Math.PI/12;
   c.beginPath();c.moveTo(Math.cos(a)*168,Math.sin(a)*168);
   c.lineTo(Math.cos(a)*186,Math.sin(a)*186);c.stroke();}
  // 长袍
  c.fillStyle=p.color;c.beginPath();
  c.moveTo(-34,-58);c.quadraticCurveTo(-118,40,-138,196);c.lineTo(138,196);
- c.quadraticCurveTo(118,40,34,-58);c.quadraticCurveTo(0,-38,-34,-58);c.fill();
+ c.quadraticCurveTo(118,40,34,-58);c.quadraticCurveTo(0,-38,-34,-58);c.fill();c.strokeStyle='rgba(243,210,122,0.65)';c.lineWidth=2.5;c.stroke();
  c.strokeStyle='rgba(247,234,208,0.85)';c.lineWidth=5;
  c.beginPath();c.moveTo(-30,-56);c.lineTo(0,30);c.lineTo(30,-56);c.stroke();
  c.beginPath();c.moveTo(-86,96);c.quadraticCurveTo(0,122,86,96);c.stroke();
@@ -409,23 +548,22 @@ function drawFigure(c,cx,top,p){
  else{rr(c,-34,-168,68,34,8);c.fill();
   c.fillRect(-64,-142,26,10);c.fillRect(38,-142,26,10);}
  // 信物字牌
- c.fillStyle='#f7ead0';rr(c,74,58,86,44,8);c.fill();
- c.strokeStyle='#a8822c';c.lineWidth=2;rr(c,74,58,86,44,8);c.stroke();
- c.fillStyle='#3b2a18';c.font='700 25px "Noto Serif SC",serif';c.textAlign='center';
+ c.fillStyle='#0d1736';rr(c,74,58,86,44,8);c.fill();
+ c.strokeStyle='#c9a227';c.lineWidth=2;rr(c,74,58,86,44,8);c.stroke();
+ c.fillStyle='#f7dd8e';c.font='700 25px "Noto Serif SC",serif';c.textAlign='center';
  c.fillText(p.motif,117,88);
  c.restore();}
 function drawCard(scale,free){
  var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
  var c=cv.getContext('2d');c.scale(scale,scale);paperBg(c,W,H);
- var ink='#3b2a18',gold='#a8822c',red='#a63a2e',p=person.person;
+ var ink='#f0dfae',gold='#d4af37',red='#a63a2e',p=person.person;
  c.textAlign='center';c.fillStyle=ink;
- c.font='700 34px "Noto Serif SC",serif';c.fillText('你 最 像 古 代 哪 个 人',W/2,96);
+ goldText(c,'你 最 像 古 代 哪 个 人',W/2,100,'700 38px "Noto Serif SC",serif');
  drawFigure(c,W/2,356,p);
- c.font='900 104px "STKaiti","KaiTi","Noto Serif SC",serif';c.fillStyle=ink;
- c.fillText(p.name,W/2,700);
- c.font='28px "Noto Serif SC",serif';c.fillStyle='#6b4a26';
+ goldText(c,p.name,W/2,704,'900 108px "STKaiti","KaiTi","Noto Serif SC",serif');
+ c.font='28px "Noto Serif SC",serif';c.fillStyle='#e9dcbc';
  c.fillText(p.era+' · 属'+metrics.element+'形手',W/2,748);
- c.fillStyle='#4a3520';rr(c,W/2-400,782,800,84,12);c.fill();
+ c.fillStyle='#0d1736';rr(c,W/2-400,782,800,84,12);c.fill();c.strokeStyle='#c9a227';c.lineWidth=2;rr(c,W/2-400,782,800,84,12);c.stroke();
  c.fillStyle='#f3d27a';c.font='700 33px "STKaiti","KaiTi",serif';
  wrapText(c,'「'+p.verdict+'」',W/2,836,740,42,1);
  boxTitle(c,'匹配理由',W/2,940);panel(c,110,960,860,168);
@@ -436,10 +574,10 @@ function drawCard(scale,free){
  keys.forEach(function(k,i){var X=120+(i%3)*320,Y=yy+Math.floor(i/3)*58;
   c.textAlign='left';c.fillStyle=ink;c.font='700 21px "Noto Serif SC",serif';
   c.fillText(DIMS[k],X,Y);
-  c.fillStyle='#e3d3ac';rr(c,X+64,Y-15,150,12,6);c.fill();
-  c.fillStyle=gold;rr(c,X+64,Y-15,scores[k]/100*150,12,6);c.fill();
-  c.fillStyle='#6b4a26';c.fillText(scores[k],X+222,Y);});
- c.textAlign='center';c.font='17px "Noto Serif SC",serif';c.fillStyle='#8a7450';
+  c.fillStyle='#26304d';rr(c,X+78,Y-15,136,12,6);c.fill();
+  c.fillStyle=gold;rr(c,X+78,Y-15,scores[k]/100*136,12,6);c.fill();
+  c.fillStyle='#c9a86a';c.fillText(scores[k],X+220,Y);});
+ c.textAlign='center';c.font='17px "Noto Serif SC",serif';c.fillStyle='#9a8455';
  c.fillText('人物原型为性格趣味匹配 · 判语原创 · 传统文化科普,不作决策依据',W/2,1312);
  if(free)watermark(c,W,H,'海棠图鉴 · 完整版解锁');
  return cv;}
