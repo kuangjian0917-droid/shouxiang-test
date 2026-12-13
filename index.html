@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手相解读报告 · 拍一张手掌看爱情事业命运</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0b08;color:#e8dcc0;font-family:"Noto Serif SC",serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}.hero{text-align:center;padding:36px 10px 10px}
+.hero .sub{color:#c9a227;letter-spacing:.35em;font-size:13px}
+h1{font-size:42px;margin:12px 0 6px;background:linear-gradient(180deg,#f3d27a,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b8a888;line-height:1.7}.card{background:#171310;border:1px solid #3a2f1c;border-radius:14px;padding:20px;margin:18px 0}
+label{display:block;margin:12px 0 6px;color:#c9a227;font-size:14px}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #4a3d24;background:#0d0b08;color:#e8dcc0;font-size:16px}
+button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:10px;background:linear-gradient(180deg,#e3bc4e,#b8912a);color:#1a1408;font-size:18px;font-weight:700;cursor:pointer}
+h2{color:#f3d27a;border-left:4px solid #c9a227;padding-left:10px;font-size:20px}
+p{line-height:1.85;color:#d8cba8}.kw{display:inline-block;border:1px solid #c9a227;color:#f3d27a;border-radius:99px;padding:4px 14px;margin:4px}
+.locked{filter:blur(5px);pointer-events:none;user-select:none}.note{font-size:13px;color:#8a7a5c;line-height:1.7}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0}.bar span{width:76px;color:#c9a227}
+.track{flex:1;height:12px;background:#2a2114;border-radius:6px}.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#b8912a,#f3d27a)}
+#preview{width:100%;border-radius:10px;display:none;margin-top:12px}
+.zone{font-size:13px;color:#b8a888}.zone b{color:#f3d27a}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="sub">掌 纹 密 码 · 传 统 手 相</div><h1>手相解读报告</h1>
+<p>拍一张手掌，自动解读爱情、事业、财运与命运转折。<br>照片只在你的浏览器本地分析，不上传服务器。</p></div>
+
+<div class="card"><h2>第一步 · 拍手掌</h2>
+<p class="note">伸开惯用手（男左女右为传统说法，也可用惯用手），掌心对镜头、五指自然张开、光线均匀，让手掌占满画面。</p>
+<input type="file" id="photo" accept="image/*" capture="environment">
+<img id="preview" alt="手掌预览">
+<label>哪只手</label><select id="hand"><option>右手</option><option>左手</option></select>
+<h2 style="margin-top:22px">第二步 · 对照主线形态</h2>
+<p class="note">看不清可凭印象选，报告会结合照片线条分区指标与你的选择。</p>
+<label>生命线（绕大拇指的弧线）</label><select id="life"><option value="curved">弧度大、包住金星丘</option><option value="long">长而清晰</option><option value="mid">中等</option><option value="short">偏短/贴近拇指</option><option value="broken">有断续/岛纹</option></select>
+<label>感情线（指根下方横线）</label><select id="emotion"><option value="long">长而清晰</option><option value="curved">末端上弯</option><option value="mid">中等</option><option value="short">偏短</option><option value="fork">末端分叉</option></select>
+<label>智慧线（掌心中部横线）</label><select id="head"><option value="long">长而清晰</option><option value="curved">末端下垂</option><option value="straight">平直</option><option value="mid">中等</option><option value="short">偏短</option></select>
+<label>事业线（掌心竖线）</label><select id="fate"><option value="clear">清晰直上</option><option value="mid">若隐若现</option><option value="broken">断续多段</option><option value="none">几乎没有</option></select>
+<button id="go">生成我的手相报告</button>
+<button id="demo" style="background:transparent;border:1px solid #c9a227;color:#c9a227">无照片先看演示报告</button></div>
+
+<div id="report"></div>
+<div class="card" id="unlockCard" style="display:none"><h2>解锁完整报告</h2>
+<p>免费部分已显示掌型与六维分布。输入授权码解锁爱情、事业、财运、健康底盘、命运转折逐项解读与行动建议。</p>
+<input id="code" placeholder="输入授权码 SHOUXIANG-XXXX-XXXX">
+<button id="unlock">解锁完整报告</button><p class="note" id="msg"></p></div>
+<p class="note">隐私：照片仅在本地浏览器用Canvas分析线条分区，不上传、不保存。声明：本报告为传统手相学文化娱乐解读，指标来自图像线条密度与自选形态，不作医疗、投资、婚恋决策依据，不承诺改运。</p>
+</div>
+<script src="shouxiang.js"></script><script src="codes.js"></script>
+<script>
+var metrics=null,scores=null,sel=null;
+var DIMS=[['love','爱情运'],['career','事业运'],['wealth','财运'],['health','健康底盘'],['wisdom','智慧格局'],['luck','贵人运']];
+function tier(v){return v>=78?'旺':v>=65?'稳中有升':v>=55?'平稳':'宜蓄势';}
+var TEXT={
+love:{旺:'感情线与婚姻线区线条饱满，传统手相称重情专一、桃花质量高。适合主动表达，关系里少猜多说，好缘分多在共同奋斗中定下来。',稳中有升:'感情线走向顺，感情运渐入佳境。先立业后成家或同步推进都顺，关键是把承诺落到日常细节。',平稳:'感情线中平，缘分不急不躁。适合细水长流型关系，避开情绪上头时的重大决定。',宜蓄势:'感情线区偏淡，传统说法主先忙自己、后遇良人。把生活过充实，桃花反而在不经意处出现。'},
+career:{旺:'事业线与太阳线区强，目标感与贵人缘俱佳，适合担纲、创业或晋升关键岗。乘势而上，但重大投入仍要留足现金流。',稳中有升:'事业线清晰度中上，事业靠积累复利。选定一条赛道深耕三到五年，回报在后半程放大。',平稳:'事业线若隐若现，主多线尝试、晚定型。适合先广后专，用小项目验证方向再押注。',宜蓄势:'事业线偏淡，传统称大器晚成。眼下重在攒技能与人脉，时机到时一跃而起。'},
+wealth:{旺:'财帛格局开，赚钱嗅觉与守财意识兼备。正财为主、偏财为辅，适合把收入的一部分固定投向长期资产。',稳中有升:'财运稳步向上，适合靠专业与口碑赚钱。记账与预算会让你的钱越留越多。',平稳:'财运平稳，钱来钱去需规划。避开冲动消费与高杠杆，守住就是赚。',宜蓄势:'财运宜守不宜攻，先攒应急金再谈投资，贵人多在长辈与老客户中。'},
+health:{旺:'生命线弧度饱满、金星丘丰隆，传统称精力底盘厚。保持运动睡眠，好状态就是你的本钱。',稳中有升:'生命线顺，体力恢复力不错。注意规律作息，别用熬夜透支好底盘。',平稳:'生命线中平，健康靠习惯养护。定期体检、少久坐，比任何补品都管用。',宜蓄势:'生命线偏贴，传统提醒劳逸结合。把休息排进日程，身体会回报你。'},
+wisdom:{旺:'智慧线长而清，逻辑与直觉兼备，适合做决策型、研究型工作。重大选择前写下来推演，你的判断值得信。',稳中有升:'智慧线走向好，学习力强。持续输入新领域知识，会不断打开新机会。',平稳:'智慧线平直务实，擅长落地执行。搭配一个善谋的伙伴，事半功倍。',宜蓄势:'智慧线偏短，传统称专注型人才。少而精地深耕一门手艺，反而容易出头。'},
+luck:{旺:'太阳线与木星丘俱佳，贵人运旺，适合站到台前、经营个人品牌。',稳中有升:'贵人运渐起，多参加行业聚会与公开表达，好机会常来自弱连接。',平稳:'贵人运平稳，靠口碑慢慢积累。帮人一把，福报在后头。',宜蓄势:'贵人宜主动结交，先付出价值再谈回报，圈子会慢慢打开。'}};
+function render(){
+ var palmType=metrics.palm.aspect>0.62?'方掌型（务实稳重）':metrics.palm.aspect>0.5?'标准掌型（均衡全面）':'修长掌型（敏感细腻）';
+ var bars=DIMS.map(function(d){return '<div class="bar"><span>'+d[1]+'</span><div class="track"><div class="fill" style="width:'+scores[d[0]]+'%"></div></div><b>'+scores[d[0]]+'</b></div>';}).join('');
+ var zones=Object.keys(metrics.zones).map(function(k){var names={emotion:'感情线区',head:'智慧线区',life:'生命线区',fate:'事业线区',sun:'太阳线区',marriage:'婚姻线区',venus:'金星丘',jupiter:'木星丘'};
+  return '<div class="zone">'+names[k]+' 线条强度 <b>'+metrics.zones[k].mean+'</b></div>';}).join('');
+ var full=DIMS.map(function(d){return '<h2>'+d[1]+' · '+tier(scores[d[0]])+'</h2><p>'+TEXT[d[0]][tier(scores[d[0]])]+'</p>';}).join('')
+  +'<h2>命运转折与建议</h2><p>传统手相看转折多在事业线与智慧线交汇处：你的格局是先蓄势、后发力型。未来三年建议：守住现金流、深耕一门可迁移的技能、把重要关系经营成长期主义。掌纹会随生活状态变化，半年后可再测一次对照。</p>';
+ document.getElementById('report').innerHTML='<div class="card"><h2>你的掌型 · '+palmType+'</h2>'
+  +'<p>掌宽高比 '+metrics.palm.aspect+'，五指相对长度 '+metrics.fingers.join(' / ')+'。以下六维由照片线条分区指标与主线形态综合生成。</p>'+bars
+  +'<div style="margin-top:12px">'+zones+'</div></div>'
+  +'<div class="card"><div id="full" class="locked">'+full+'</div></div>';
+ document.getElementById('unlockCard').style.display='block';
+ document.getElementById('report').scrollIntoView({behavior:'smooth'});
+}
+function finish(m){metrics=m;sel={life:lifeEl.value,emotion:emotionEl.value,head:headEl.value,fate:fateEl.value};
+ scores=Shouxiang.score(m,sel);render();}
+var lifeEl=document.getElementById('life'),emotionEl=document.getElementById('emotion'),headEl=document.getElementById('head'),fateEl=document.getElementById('fate');
+document.getElementById('photo').addEventListener('change',function(e){
+ var f=e.target.files[0];if(!f)return;var img=new Image();
+ img.onload=function(){var p=document.getElementById('preview');p.src=img.src;p.style.display='block';
+  var scale=Math.min(1,512/Math.max(img.width,img.height));
+  var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  var ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);
+  window._pixels={d:ctx.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};};
+ img.src=URL.createObjectURL(f);});
+document.getElementById('go').onclick=function(){
+ if(!window._pixels){alert('请先拍/上传手掌照片，或点演示报告');return;}
+ finish(Shouxiang.analyzePixels(window._pixels.d,window._pixels.w,window._pixels.h));};
+document.getElementById('demo').onclick=function(){
+ // 合成演示掌:肤色掌框+主线暗纹,走同一分析管线
+ var w=200,h=260,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');
+ x.fillStyle='#1e1e28';x.fillRect(0,0,w,h);x.fillStyle='#d2a07d';x.fillRect(40,20,120,220);
+ x.strokeStyle='#3c2319';x.lineWidth=3;
+ [[50,100,150,100],[52,118,145,128],[55,115,60,215],[100,120,100,232],[128,125,128,205]].forEach(function(L){
+  x.beginPath();x.moveTo(L[0],L[1]);x.lineTo(L[2],L[3]);x.stroke();});
+ finish(Shouxiang.analyzePixels(x.getImageData(0,0,w,h).data,w,h));};
+document.getElementById('unlock').onclick=async function(){
+ var v=document.getElementById('code').value.trim().toUpperCase();
+ var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+ var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ if(CODE_HASHES.includes(hex)){document.getElementById('full').classList.remove('locked');
+  document.getElementById('msg').textContent='已解锁，完整报告在上方。';}
+ else document.getElementById('msg').textContent='授权码不正确，请核对后重试。';};
+if(new URLSearchParams(location.search).get('demo'))document.getElementById('demo').click();
+</script></body></html>
