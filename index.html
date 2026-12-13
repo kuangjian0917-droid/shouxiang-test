@@ -1,353 +1,465 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>手相解读报告 · 拍一张手掌看爱情事业命运</title>
+<title>掌纹性格图鉴 · 传统文化科普趣味测试</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d0b08;color:#e8dcc0;font-family:"Noto Serif SC",serif}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}.hero{text-align:center;padding:36px 10px 10px}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}.hero{text-align:center;padding:32px 10px 8px}
 .hero .sub{color:#c9a227;letter-spacing:.35em;font-size:13px}
-h1{font-size:42px;margin:12px 0 6px;background:linear-gradient(180deg,#f3d27a,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:40px;margin:12px 0 6px;background:linear-gradient(180deg,#f3d27a,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:#b8a888;line-height:1.7}.card{background:#171310;border:1px solid #3a2f1c;border-radius:14px;padding:20px;margin:18px 0}
 label{display:block;margin:12px 0 6px;color:#c9a227;font-size:14px}
 input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #4a3d24;background:#0d0b08;color:#e8dcc0;font-size:16px}
-button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:10px;background:linear-gradient(180deg,#e3bc4e,#b8912a);color:#1a1408;font-size:18px;font-weight:700;cursor:pointer}
-h2{color:#f3d27a;border-left:4px solid #c9a227;padding-left:10px;font-size:20px}
-p{line-height:1.85;color:#d8cba8}.kw{display:inline-block;border:1px solid #c9a227;color:#f3d27a;border-radius:99px;padding:4px 14px;margin:4px}
-.locked{filter:blur(5px);pointer-events:none;user-select:none}.note{font-size:13px;color:#8a7a5c;line-height:1.7}
-.bar{display:flex;align-items:center;gap:10px;margin:8px 0}.bar span{width:76px;color:#c9a227}
-.track{flex:1;height:12px;background:#2a2114;border-radius:6px}.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#b8912a,#f3d27a)}
-#preview{width:100%;border-radius:10px;display:none;margin-top:12px}
-#posterImg{width:100%;border-radius:10px;display:none;margin-top:12px;border:1px solid #3a2f1c}
+button{width:100%;padding:15px;margin-top:14px;border:0;border-radius:10px;background:linear-gradient(180deg,#e3bc4e,#b8912a);color:#1a1408;font-size:17px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid #c9a227;color:#c9a227}
 button:disabled{opacity:.45;cursor:default}
-.zone{font-size:13px;color:#b8a888}.zone b{color:#f3d27a}
+h2{color:#f3d27a;border-left:4px solid #c9a227;padding-left:10px;font-size:20px}
+h3{color:#e3bc4e;font-size:16px;margin:18px 0 8px}
+p{line-height:1.85;color:#d8cba8}.note{font-size:13px;color:#8a7a5c;line-height:1.7}
+.locked{filter:blur(5px);pointer-events:none;user-select:none}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}.bar span{width:86px;color:#c9a227;flex:none}
+.track{flex:1;height:11px;background:#2a2114;border-radius:6px}.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#b8912a,#f3d27a)}
+.frame{position:relative;display:none;margin-top:12px;border-radius:10px;overflow:hidden}
+.frame img{width:100%;display:block}
+.frame .guide{position:absolute;inset:4% 14%;border:2px dashed rgba(243,210,122,.85);border-radius:46% 46% 38% 38%/30% 30% 22% 22%;pointer-events:none}
+.frame .gtag{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:rgba(20,14,6,.75);color:#f3d27a;font-size:12px;padding:3px 12px;border-radius:99px}
+#quality{margin-top:10px;font-size:14px;line-height:1.8}
+#quality .bad{color:#e89a7a}#quality .good{color:#a8d89a}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 4px}
+.opt{border:1px solid #4a3d24;border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;font-size:13px;color:#d8cba8;background:#100d09}
+.opt svg{display:block;margin:0 auto 4px}
+.opt.sel{border-color:#e3bc4e;background:#241b0e;color:#f3d27a}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #2e2517;padding:8px 6px;text-align:left;vertical-align:top}
+th{color:#c9a227;font-weight:600}details{margin:8px 0;font-size:13px;color:#b8a888;line-height:1.8}
+summary{cursor:pointer;color:#e3bc4e}
+.dlrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlrow img{width:100%;border-radius:10px;border:1px solid #3a2f1c;display:none;margin-top:10px}
+.kw{display:inline-block;border:1px solid #c9a227;color:#f3d27a;border-radius:99px;padding:3px 12px;margin:3px;font-size:13px}
+@media(max-width:520px){h1{font-size:32px}.dlrow{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
-<div class="hero"><div class="sub">掌 纹 密 码 · 传 统 手 相</div><h1>手相解读报告</h1>
-<p>拍一张手掌，自动解读爱情、事业、财运与命运转折。<br>照片只在你的浏览器本地分析，不上传服务器。</p></div>
+<div class="hero"><div class="sub">传 统 文 化 · 性 格 图 鉴</div><h1>掌纹性格图鉴</h1>
+<p>拍一张手掌，看掌型五行、九大丘位与十一线条，生成性格图鉴长图，<br>再看看你最像古代哪个人。照片只在浏览器本地分析，不上传。</p></div>
 
 <div class="card"><h2>第一步 · 拍手掌</h2>
-<p class="note">伸开惯用手（男左女右为传统说法，也可用惯用手），掌心对镜头、五指自然张开、光线均匀，让手掌占满画面。</p>
-<input type="file" id="photo" accept="image/*" capture="environment">
-<img id="preview" alt="手掌预览">
+<p class="note">掌心正对镜头、五指自然张开、光线均匀，整只手放进虚线框内（五指与掌根都露出来），背景选纯色。拍完会自动检测清晰度与光线，不合格会提示重拍。</p>
 <label>哪只手</label><select id="hand"><option>右手</option><option>左手</option></select>
-<h2 style="margin-top:22px">第二步 · 对照主线形态</h2>
-<p class="note">看不清可凭印象选，报告会结合照片线条分区指标与你的选择。</p>
-<label>生命线（绕大拇指的弧线）</label><select id="life"><option value="curved">弧度大、包住金星丘</option><option value="long">长而清晰</option><option value="mid">中等</option><option value="short">偏短/贴近拇指</option><option value="broken">有断续/岛纹</option></select>
-<label>感情线（指根下方横线）</label><select id="emotion"><option value="long">长而清晰</option><option value="curved">末端上弯</option><option value="mid">中等</option><option value="short">偏短</option><option value="fork">末端分叉</option></select>
-<label>智慧线（掌心中部横线）</label><select id="head"><option value="long">长而清晰</option><option value="curved">末端下垂</option><option value="straight">平直</option><option value="mid">中等</option><option value="short">偏短</option></select>
-<label>事业线（掌心竖线）</label><select id="fate"><option value="clear">清晰直上</option><option value="mid">若隐若现</option><option value="broken">断续多段</option><option value="none">几乎没有</option></select>
-<button id="go">生成我的手相报告</button>
-<button id="demo" style="background:transparent;border:1px solid #c9a227;color:#c9a227">无照片先看演示报告</button></div>
+<label>拍照 / 上传</label>
+<input type="file" id="photo" accept="image/*" capture="environment">
+<div class="frame" id="frame"><img id="preview" alt="手掌预览"><div class="guide"></div><div class="gtag">手掌对齐虚线框 · 掌心朝镜头</div></div>
+<div id="quality"></div>
+<h2 style="margin-top:24px">第二步 · 对照线条形态</h2>
+<p class="note">细线条照片未必测得准，请对照示意图选最接近你掌纹的一项；报告会把图像分区指标与你的选择分开标注，不假装全自动看准。</p>
+<div id="lineOpts"></div>
+<button id="go">生成我的性格图鉴</button>
+<button id="demo" class="ghost">无照片先看演示报告</button></div>
 
 <div id="report"></div>
-<div class="card" id="unlockCard" style="display:none"><h2>解锁完整报告</h2>
-<p>免费部分已显示掌型与六维分布。输入授权码解锁爱情、事业、财运、健康底盘、命运转折逐项解读与行动建议。</p>
+<div class="card" id="unlockCard" style="display:none"><h2>解锁完整图鉴</h2>
+<p>免费部分已显示掌型五行、九丘与六维分布。输入授权码解锁逐线解析、年龄刻度、人物原型与两张高清图下载。</p>
 <input id="code" placeholder="输入授权码 SHOUXIANG-XXXX-XXXX">
-<button id="unlock">解锁完整报告</button><p class="note" id="msg"></p></div>
-<div class="card" id="posterCard" style="display:none"><h2>手相长图海报</h2>
-<p>生成国风长图：掌纹标注、手型五行、性格特质、运势分析与转折期，一图看全，可保存分享。免费版带水印，解锁后高清无水印。</p>
-<button id="posterBtn">生成手相长图</button>
-<img id="posterImg" alt="手相长图海报预览">
-<button id="posterDl" disabled>下载长图 PNG</button><p class="note" id="posterNote"></p></div>
-<p class="note">隐私：照片仅在本地浏览器用Canvas分析线条分区，不上传、不保存。声明：本报告为传统手相学文化娱乐解读，指标来自图像线条密度与自选形态，不作医疗、投资、婚恋决策依据，不承诺改运。</p>
+<button id="unlock">解锁完整图鉴</button><p class="note" id="msg"></p></div>
+<div class="card" id="dlCard" style="display:none"><h2>下载两张图</h2>
+<p>一张国风长图图鉴，一张「最像古代哪个人」人物原型卡。免费版带水印，解锁后高清无水印。</p>
+<div class="dlrow">
+<div><button id="posterBtn">生成长图图鉴</button><img id="posterImg" alt="长图图鉴预览">
+<button id="posterDl" disabled>下载长图 PNG</button></div>
+<div><button id="cardBtn">生成人物原型卡</button><img id="cardImg" alt="人物原型卡预览">
+<button id="cardDl" disabled>下载人物卡 PNG</button></div>
+</div><p class="note" id="dlNote"></p></div>
+<p class="note">隐私：照片仅在本地浏览器用Canvas分析，不上传、不保存。声明：本页为传统文化科普与性格趣味探索，指标来自图像线条分区与自选形态，人物原型为趣味匹配；不作医疗、投资、婚恋等决策依据。</p>
 </div>
 <script src="shouxiang.js"></script><script src="codes.js"></script>
 <script>
-var metrics=null,scores=null,sel=null;
-var DIMS=[['love','爱情运'],['career','事业运'],['wealth','财运'],['health','健康底盘'],['wisdom','智慧格局'],['luck','贵人运']];
-function tier(v){return v>=78?'旺':v>=65?'稳中有升':v>=55?'平稳':'宜蓄势';}
-var TEXT={
-love:{旺:'感情线与婚姻线区线条饱满，传统手相称重情专一、桃花质量高。适合主动表达，关系里少猜多说，好缘分多在共同奋斗中定下来。',稳中有升:'感情线走向顺，感情运渐入佳境。先立业后成家或同步推进都顺，关键是把承诺落到日常细节。',平稳:'感情线中平，缘分不急不躁。适合细水长流型关系，避开情绪上头时的重大决定。',宜蓄势:'感情线区偏淡，传统说法主先忙自己、后遇良人。把生活过充实，桃花反而在不经意处出现。'},
-career:{旺:'事业线与太阳线区强，目标感与贵人缘俱佳，适合担纲、创业或晋升关键岗。乘势而上，但重大投入仍要留足现金流。',稳中有升:'事业线清晰度中上，事业靠积累复利。选定一条赛道深耕三到五年，回报在后半程放大。',平稳:'事业线若隐若现，主多线尝试、晚定型。适合先广后专，用小项目验证方向再押注。',宜蓄势:'事业线偏淡，传统称大器晚成。眼下重在攒技能与人脉，时机到时一跃而起。'},
-wealth:{旺:'财帛格局开，赚钱嗅觉与守财意识兼备。正财为主、偏财为辅，适合把收入的一部分固定投向长期资产。',稳中有升:'财运稳步向上，适合靠专业与口碑赚钱。记账与预算会让你的钱越留越多。',平稳:'财运平稳，钱来钱去需规划。避开冲动消费与高杠杆，守住就是赚。',宜蓄势:'财运宜守不宜攻，先攒应急金再谈投资，贵人多在长辈与老客户中。'},
-health:{旺:'生命线弧度饱满、金星丘丰隆，传统称精力底盘厚。保持运动睡眠，好状态就是你的本钱。',稳中有升:'生命线顺，体力恢复力不错。注意规律作息，别用熬夜透支好底盘。',平稳:'生命线中平，健康靠习惯养护。定期体检、少久坐，比任何补品都管用。',宜蓄势:'生命线偏贴，传统提醒劳逸结合。把休息排进日程，身体会回报你。'},
-wisdom:{旺:'智慧线长而清，逻辑与直觉兼备，适合做决策型、研究型工作。重大选择前写下来推演，你的判断值得信。',稳中有升:'智慧线走向好，学习力强。持续输入新领域知识，会不断打开新机会。',平稳:'智慧线平直务实，擅长落地执行。搭配一个善谋的伙伴，事半功倍。',宜蓄势:'智慧线偏短，传统称专注型人才。少而精地深耕一门手艺，反而容易出头。'},
-luck:{旺:'太阳线与木星丘俱佳，贵人运旺，适合站到台前、经营个人品牌。',稳中有升:'贵人运渐起，多参加行业聚会与公开表达，好机会常来自弱连接。',平稳:'贵人运平稳，靠口碑慢慢积累。帮人一把，福报在后头。',宜蓄势:'贵人宜主动结交，先付出价值再谈回报，圈子会慢慢打开。'}};
+var metrics=null,detail=null,scores=null,sel={},unlocked=false,posterCanvas=null,cardCanvas=null,person=null;
+var DIMS=Shouxiang.DIMS;
+var LINE_OPTS=[
+ ['life','生命线（绕拇指弧线）',[['curved','弧度大包金星丘'],['long','长而清晰'],['short','偏短贴拇指'],['broken','断续/岛纹']]],
+ ['emotion','感情线（指根下横线）',[['long','长而清晰'],['curved','末端上弯'],['short','偏短'],['fork','末端分叉']]],
+ ['head','智慧线（掌心中横线）',[['long','长而清晰'],['curved','末端下垂'],['straight','平直'],['short','偏短']]],
+ ['fate','事业线（掌心竖线）',[['clear','清晰直上'],['mid','若隐若现'],['broken','断续多段'],['none','几乎没有']]],
+ ['sun','太阳线（无名指下竖线）',[['clear','清晰'],['faint','淡淡一条'],['none','没有']]],
+ ['marriage','婚姻线（小指下短横线）',[['one','一条清晰'],['many','多条细线'],['faint','不明显']]],
+ ['health','健康线（掌下斜线）',[['clear','清晰'],['faint','淡淡'],['none','没有']]],
+ ['benefactor','贵人线（生命线内弧）',[['clear','清晰'],['faint','淡淡'],['none','没有']]],
+ ['children','子女线（婚姻线上细竖线）',[['many','多条'],['one','一条'],['none','看不出']]],
+ ['travel','旅行线（掌根外侧斜线）',[['many','多条'],['faint','淡淡'],['none','没有']]],
+ ['intuition','直觉线（月丘弧线）',[['curved','弧线清晰'],['faint','淡淡'],['none','没有']]]];
+var SELNAME={curved:'弧度明显',long:'长而清晰',short:'偏短',broken:'断续',fork:'末端分叉',straight:'平直',
+ clear:'清晰',mid:'若隐若现',faint:'淡淡',none:'几乎没有',one:'一条',many:'多条'};
+function linePath(key,val){
+ var P={life:'M34,44 Q14,66 30,104',head:'M28,62 Q58,58 92,66',emotion:'M24,44 Q60,36 96,42',
+  fate:'M60,108 L60,44',sun:'M78,96 L78,44',marriage:'M88,40 L106,40',health:'M52,108 Q72,84 88,60',
+  benefactor:'M42,50 Q26,74 40,102',children:'M94,30 L94,40 M100,30 L100,40',
+  travel:'M70,106 Q92,98 104,86',intuition:'M58,52 Q100,64 92,104'}[key];
+ if(val==='short')P=P.replace(/9[0-9]/g,'70').replace(/10[0-9]/g,'78');
+ if(val==='none'||val==='faint')return '<path d="'+P+'" stroke="#8a7a5c" stroke-width="2" fill="none" stroke-dasharray="3 4" opacity=".55"/>';
+ if(val==='broken')return '<path d="'+P+'" stroke="#e3bc4e" stroke-width="2.4" fill="none" stroke-dasharray="12 6"/>';
+ return '<path d="'+P+'" stroke="#e3bc4e" stroke-width="2.4" fill="none" stroke-linecap="round"/>';}
+function buildOpts(){
+ document.getElementById('lineOpts').innerHTML=LINE_OPTS.map(function(L){
+  sel[L[0]]=L[2][0][0];
+  return '<label>'+L[1]+'</label><div class="opts" data-line="'+L[0]+'">'+L[2].map(function(o,i){
+   return '<div class="opt'+(i===0?' sel':'')+'" data-v="'+o[0]+'"><svg width="62" height="66" viewBox="0 0 120 124">'
+   +'<rect x="18" y="26" width="84" height="88" rx="20" fill="#1d160d" stroke="#4a3d24"/>'
+   +'<path d="M30,28 v-12 M52,26 v-16 M74,26 v-15 M94,28 v-11" stroke="#4a3d24" stroke-width="7" stroke-linecap="round"/>'
+   +linePath(L[0],o[0])+'</svg>'+o[1]+'</div>';}).join('')+'</div>';}).join('');
+ document.querySelectorAll('.opts').forEach(function(box){
+  box.querySelectorAll('.opt').forEach(function(el){el.onclick=function(){
+   box.querySelectorAll('.opt').forEach(function(e){e.classList.remove('sel');});
+   el.classList.add('sel');sel[box.dataset.line]=el.dataset.v;};});});}
+buildOpts();
+function tier(v){return v>=78?'突出':v>=65?'较强':v>=55?'均衡':'待开发';}
+var ELDESC={木:'掌形修长、指节舒展。传统称木形手主仁与生发，做事重成长、讲情义，适合长期主义。',
+火:'掌窄指长、线条明快。传统称火形手主礼与表达，反应快、感染力强，宜先谋后动。',
+土:'掌厚指短、掌丘饱满。传统称土形手主信与守成，踏实可靠，适合把一件事做深做透。',
+金:'掌形方正、指直有力。传统称金形手主义与决断，重承诺、讲原则，适合担纲定盘。',
+水:'掌形柔润、线条细密。传统称水形手主智与流动，感受力强、适应快，适合顺势而为。'};
+var DIMTEXT={affinity:'亲和：感情线与金星丘一带的表现，反映你表达好感、维系关系的方式。',
+action:'行动：事业线与火星丘的表现，反映目标感与推进力。',
+money:'理财观：智慧线与水星丘的表现，反映你对资源的规划意识（非投资建议）。',
+energy:'精力：生命线与金星丘的表现，反映生活节奏与恢复方式（非健康诊断）。',
+mind:'思维：智慧线与木星丘、月丘的表现，反映思考与学习风格。',
+social:'人缘：太阳线与贵人线区的表现，反映被看见与互助的倾向。'};
+function strength(v){return v>=14?'清晰':v>=7?'中等':'偏淡';}
+function barsHTML(obj,names,max){
+ return Object.keys(obj).map(function(k){var v=obj[k].mean;
+  return '<div class="bar"><span>'+names[k]+'</span><div class="track"><div class="fill" style="width:'
+  +Math.min(100,v/max*100)+'%"></div></div><b>'+v+'</b><span style="width:auto;color:#8a7a5c">'+strength(v)+'</span></div>';}).join('');}
 function render(){
- var palmType=metrics.palm.aspect>0.62?'方掌型（务实稳重）':metrics.palm.aspect>0.5?'标准掌型（均衡全面）':'修长掌型（敏感细腻）';
- var bars=DIMS.map(function(d){return '<div class="bar"><span>'+d[1]+'</span><div class="track"><div class="fill" style="width:'+scores[d[0]]+'%"></div></div><b>'+scores[d[0]]+'</b></div>';}).join('');
- var zones=Object.keys(metrics.zones).map(function(k){var names={emotion:'感情线区',head:'智慧线区',life:'生命线区',fate:'事业线区',sun:'太阳线区',marriage:'婚姻线区',venus:'金星丘',jupiter:'木星丘'};
-  return '<div class="zone">'+names[k]+' 线条强度 <b>'+metrics.zones[k].mean+'</b></div>';}).join('');
- var full=DIMS.map(function(d){return '<h2>'+d[1]+' · '+tier(scores[d[0]])+'</h2><p>'+TEXT[d[0]][tier(scores[d[0]])]+'</p>';}).join('')
-  +'<h2>命运转折与建议</h2><p>传统手相看转折多在事业线与智慧线交汇处：你的格局是先蓄势、后发力型。未来三年建议：守住现金流、深耕一门可迁移的技能、把重要关系经营成长期主义。掌纹会随生活状态变化，半年后可再测一次对照。</p>';
- document.getElementById('report').innerHTML='<div class="card"><h2>你的掌型 · '+palmType+'</h2>'
-  +'<p>掌宽高比 '+metrics.palm.aspect+'，五指相对长度 '+metrics.fingers.join(' / ')+'。以下六维由照片线条分区指标与主线形态综合生成。</p>'+bars
-  +'<div style="margin-top:12px">'+zones+'</div></div>'
-  +'<div class="card"><div id="full" class="locked">'+full+'</div></div>';
- document.getElementById('unlockCard').style.display='block';document.getElementById('posterCard').style.display='block';
+ var m=metrics;
+ var dimBars=Object.keys(DIMS).map(function(k){
+  return '<div class="bar"><span>'+DIMS[k]+'</span><div class="track"><div class="fill" style="width:'
+  +scores[k]+'%"></div></div><b>'+scores[k]+'</b><span style="width:auto;color:#8a7a5c">'+tier(scores[k])+'</span></div>'
+  +'<details><summary>'+DIMS[k]+'评分构成</summary>'+detail.breakdown[k].parts.map(function(p){
+    return p.label+'：贡献 '+(p.contrib>=0?'+':'')+p.contrib+' 分';}).join('<br>')
+  +'<br>公式：'+detail.breakdown[k].formula+'（同图同选，结果可复现）</details>';}).join('');
+ var moundNames={},lineNames={};
+ Object.keys(m.mounds).forEach(function(k){moundNames[k]=m.mounds[k].name;});
+ Object.keys(m.lines).forEach(function(k){lineNames[k]=m.lines[k].name;});
+ var fingerNames=['拇指','食指','中指','无名指','小指'];
+ var lineRows=Object.keys(m.lines).map(function(k){
+  return '<tr><td><b>'+m.lines[k].name+'</b><br><span class="note">'+m.lines[k].note+'</span></td>'
+  +'<td>分区强度 '+m.lines[k].mean+'（'+strength(m.lines[k].mean)+'）<br>自选形态：'+(SELNAME[sel[k]]||'—')+'</td></tr>';}).join('');
+ var ages=Shouxiang.ageScale(m,sel);
+ var full='<h2>逐线解析（十一线全谱）</h2><table><tr><th>线条</th><th>指标与形态</th></tr>'+lineRows+'</table>'
+  +'<h2>年龄刻度（传统刻度法估算）</h2><p>'+ages.nodes.map(function(n){return n.age+'岁 · '+n.label;}).join('<br>')
+  +'<br><span class="note">'+ages.note+'；生命线刻度末端约'+ages.lifeEndAge+'岁段。</span></p>'
+  +'<h2>六维小结</h2>'+Object.keys(DIMS).map(function(k){
+    return '<p><b>'+DIMS[k]+' '+scores[k]+' · '+tier(scores[k])+'</b><br>'+DIMTEXT[k]+'</p>';}).join('')
+  +'<h2>生活小建议</h2><p>掌纹分区会随拍摄角度与生活状态变化，建议半年后同角度再测对照。把最突出的一维用在工作与关系里，把待开发的一维拆成小习惯慢慢补。</p>';
+ document.getElementById('report').innerHTML=
+  '<div class="card"><h2>掌型五行 · 属'+m.element+'形手</h2><p>'+ELDESC[m.element]+'</p>'
+  +'<p class="note">判据（透明）：掌宽高比 '+m.palm.aspect+'，中三指均长比 '+m.fingerAvg+'。'
+  +m.elementReasons.join('；')+'。五行得分 '+Object.keys(m.elementScores).map(function(k){return k+m.elementScores[k];}).join(' / ')+'。</p>'
+  +'<h3>五指相对长度</h3><p>'+fingerNames.map(function(n,i){return n+' '+m.fingers[i];}).join(' · ')
+  +'<br><span class="note">食指/无名指比 '+(m.fingers[3]?+(m.fingers[1]/m.fingers[3]).toFixed(2):'—')
+  +'，传统说法里偏向'+(m.fingers[1]>=m.fingers[3]?'主导型':'协调型')+'表达，仅作趣味参考。</span></p>'
+  +'<h3>九大丘位分区强度</h3>'+barsHTML(m.mounds,moundNames,28)
+  +'<p class="note">'+Object.keys(m.mounds).map(function(k){return m.mounds[k].name+'：'+m.mounds[k].note;}).join('；')+'</p></div>'
+  +'<div class="card"><h2>六维性格分布</h2>'+dimBars+'</div>'
+  +'<div class="card"><div id="full" class="'+(unlocked?'':'locked')+'">'+full+'</div></div>';
+ document.getElementById('unlockCard').style.display='block';
+ document.getElementById('dlCard').style.display='block';
  document.getElementById('report').scrollIntoView({behavior:'smooth'});
 }
-function finish(m){metrics=m;sel={life:lifeEl.value,emotion:emotionEl.value,head:headEl.value,fate:fateEl.value,hand:document.getElementById('hand').value};
- scores=Shouxiang.score(m,sel);render();}
-var lifeEl=document.getElementById('life'),emotionEl=document.getElementById('emotion'),headEl=document.getElementById('head'),fateEl=document.getElementById('fate');
+function finish(m){metrics=m;sel.hand=document.getElementById('hand').value;
+ detail=Shouxiang.scoreDetail(m,sel);scores=detail.scores;person=matchPerson();render();}
 document.getElementById('photo').addEventListener('change',function(e){
  var f=e.target.files[0];if(!f)return;var img=new Image();
- img.onload=function(){var p=document.getElementById('preview');p.src=img.src;p.style.display='block';
+ img.onload=function(){var p=document.getElementById('preview');p.src=img.src;
+  document.getElementById('frame').style.display='block';
   var scale=Math.min(1,512/Math.max(img.width,img.height));
   var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
   var ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);
-  window._pixels={d:ctx.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};window._palmSource=c;};
+  window._pixels={d:ctx.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};window._palmSource=c;
+  var m=Shouxiang.analyzePixels(window._pixels.d,c.width,c.height,document.getElementById('hand').value);
+  var q=m.quality;
+  document.getElementById('quality').innerHTML=q.ok
+   ?'<span class="good">✓ 照片质量合格</span>（亮度'+q.brightness+' / 清晰度'+q.sharpness+' / 手掌占比'+Math.round(q.skinRatio*100)+'%），可选线条形态后生成。'
+   :'<span class="bad">⚠ 建议重拍：</span>'+q.issues.join('；')+'<br><span class="note">也可继续生成，但分区指标可信度会下降。</span>';};
  img.src=URL.createObjectURL(f);});
 document.getElementById('go').onclick=function(){
  if(!window._pixels){alert('请先拍/上传手掌照片，或点演示报告');return;}
- finish(Shouxiang.analyzePixels(window._pixels.d,window._pixels.w,window._pixels.h));};
+ finish(Shouxiang.analyzePixels(window._pixels.d,window._pixels.w,window._pixels.h,document.getElementById('hand').value));};
 document.getElementById('demo').onclick=function(){
- // 合成演示掌:肤色掌框+主线暗纹,走同一分析管线
- var w=200,h=260,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');
- x.fillStyle='#1e1e28';x.fillRect(0,0,w,h);x.fillStyle='#d2a07d';x.fillRect(40,20,120,220);
+ var w=220,h=280,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');
+ x.fillStyle='#23232e';x.fillRect(0,0,w,h);x.fillStyle='#d2a07d';
+ x.fillRect(45,70,130,195);
+ [[52,18,20,60],[82,8,20,68],[112,12,20,64],[142,24,18,52],[28,95,22,70]].forEach(function(r){x.fillRect(r[0],r[1],r[2],r[3]);});
  x.strokeStyle='#3c2319';x.lineWidth=3;
- [[50,100,150,100],[52,118,145,128],[55,115,60,215],[100,120,100,232],[128,125,128,205]].forEach(function(L){
+ [[55,118,168,112],[56,136,160,148],[62,132,66,250],[110,140,110,262],[140,142,140,235],[160,106,174,106]].forEach(function(L){
   x.beginPath();x.moveTo(L[0],L[1]);x.lineTo(L[2],L[3]);x.stroke();});
- window._palmSource=c;finish(Shouxiang.analyzePixels(x.getImageData(0,0,w,h).data,w,h));};
+ window._palmSource=c;
+ finish(Shouxiang.analyzePixels(x.getImageData(0,0,w,h).data,w,h,document.getElementById('hand').value));};
 document.getElementById('unlock').onclick=async function(){
  var v=document.getElementById('code').value.trim().toUpperCase();
  var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
  var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
- if(CODE_HASHES.includes(hex)){unlocked=true;document.getElementById('full').classList.remove('locked');if(posterCanvas)generatePoster();
-  document.getElementById('msg').textContent='已解锁，完整报告在上方。';}
+ if(CODE_HASHES.includes(hex)){unlocked=true;var f=document.getElementById('full');if(f)f.classList.remove('locked');
+  if(posterCanvas)generatePoster();if(cardCanvas)generateCard();
+  document.getElementById('msg').textContent='已解锁，完整图鉴在上方，两张图可高清下载。';}
  else document.getElementById('msg').textContent='授权码不正确，请核对后重试。';};
-// ===== 手相长图海报:Canvas生成,数据来自metrics/scores/sel,同图一致 =====
-var unlocked=false,posterCanvas=null;
-var EL={木:{c:'#3f7a3a',desc:'掌形修长、指节舒展，属木形手。',line:'木主仁、主生发，贵在持之以恒。'},
-火:{c:'#b04a32',desc:'掌窄指长、线条明快，属火形手。',line:'火主礼、主表达，宜先谋后动。'},
-土:{c:'#9a742f',desc:'掌厚指短、掌丘饱满，属土形手。',line:'土主信、主守成，宜稳扎稳打。'},
-金:{c:'#8a8578',desc:'掌形方正、指直有力，属金形手。',line:'金主义、主决断，宜守承诺。'},
-水:{c:'#33566e',desc:'掌形柔润、线条细密，属水形手。',line:'水主智、主流动，宜顺势而为。'}};
-function elementOf(){var a=metrics.palm.aspect;
- var f=Math.min(0.32,(metrics.fingers[1]+metrics.fingers[2]+metrics.fingers[3])/3);
- var el; if(a>=0.60)el=f<0.20?'土':'金';
- else if(a>=0.55)el=f>=0.24?'木':'金';
- else if(a>=0.50)el=f>=0.26?'木':'火';
- else el=f>=0.28?'木':'水';
- return{el:el,fingerAvg:f};}
-function strength(v){return v>=14?'线条清晰':v>=7?'线条中等':'线条偏淡';}
-function rr(x,c,X,Y,W,H,R){c.beginPath();c.moveTo(X+R,Y);c.arcTo(X+W,Y,X+W,Y+H,R);
+</script>
+<script>
+// ===== 人物原型库:判语原创,按五行+六维+主线形态确定性匹配 =====
+var PERSONS=[
+ {name:'诸葛亮',era:'三国 · 蜀汉丞相',el:'木',dims:{mind:3,action:2,social:1},sel:{head:'long',fate:'clear'},
+  verdict:'谋定而后动,事必躬亲却不争功。',motif:'羽扇',color:'#3f7a3a'},
+ {name:'李白',era:'唐 · 诗人',el:'火',dims:{social:3,mind:2,affinity:1},sel:{sun:'clear',emotion:'curved'},
+  verdict:'兴致来时千金不换,失意时也不低头。',motif:'酒壶',color:'#b04a32'},
+ {name:'苏轼',era:'北宋 · 文学家',el:'水',dims:{affinity:3,mind:2,energy:1},sel:{emotion:'long',life:'curved'},
+  verdict:'风雨里也能把日子过出滋味。',motif:'竹杖',color:'#33566e'},
+ {name:'王阳明',era:'明 · 思想家',el:'金',dims:{mind:3,action:2,energy:1},sel:{head:'straight',fate:'clear'},
+  verdict:'想通了就去做,知与行从不分家。',motif:'书卷',color:'#8a8578'},
+ {name:'岳飞',era:'南宋 · 将领',el:'金',dims:{action:3,energy:2,affinity:1},sel:{fate:'clear',life:'long'},
+  verdict:'认准的事,山高路远也要走完。',motif:'长枪',color:'#7a6a3a'},
+ {name:'李清照',era:'南宋 · 词人',el:'水',dims:{mind:3,affinity:2,social:1},sel:{head:'curved',emotion:'fork'},
+  verdict:'心思细如发,落笔却有千钧。',motif:'花枝',color:'#4a6e7a'},
+ {name:'武则天',era:'唐 · 皇帝',el:'火',dims:{action:3,social:2,mind:1},sel:{fate:'clear',sun:'clear'},
+  verdict:'不问出身,只问能不能担事。',motif:'凤冠',color:'#a63a2e'},
+ {name:'陶渊明',era:'东晋 · 诗人',el:'土',dims:{energy:3,affinity:2,mind:1},sel:{life:'curved',fate:'none'},
+  verdict:'不为五斗米折腰,自有田园可归。',motif:'菊花',color:'#9a742f'},
+ {name:'张良',era:'西汉 · 谋士',el:'木',dims:{mind:3,social:2,money:1},sel:{head:'long',benefactor:'clear'},
+  verdict:'功成身退,留一身清风给江湖。',motif:'棋盘',color:'#4a7a5a'},
+ {name:'范蠡',era:'春秋 · 商圣',el:'水',dims:{money:3,mind:2,social:1},sel:{head:'straight',sun:'faint'},
+  verdict:'进退有度,赚钱与做人都不误。',motif:'算盘',color:'#3a5e6e'},
+ {name:'班昭',era:'东汉 · 史学家',el:'木',dims:{mind:3,affinity:2,energy:1},sel:{head:'long',children:'many'},
+  verdict:'把家学与史笔,一肩挑到底。',motif:'史册',color:'#5a7a4a'},
+ {name:'徐霞客',era:'明 · 旅行家',el:'土',dims:{energy:3,action:2,mind:1},sel:{travel:'many',life:'long'},
+  verdict:'走过的路,都成了自己的地图。',motif:'行囊',color:'#8a6a3b'},
+ {name:'沈括',era:'北宋 · 科学家',el:'金',dims:{mind:3,money:1,action:1},sel:{head:'straight',intuition:'curved'},
+  verdict:'万事留心,处处都是学问。',motif:'罗盘',color:'#6e7a5a'},
+ {name:'戚继光',era:'明 · 将领',el:'土',dims:{action:3,energy:2,mind:1},sel:{fate:'broken',life:'long'},
+  verdict:'练兵如练心,纪律里出战斗力。',motif:'令旗',color:'#7a5a2e'},
+ {name:'蔡文姬',era:'东汉 · 才女',el:'水',dims:{affinity:3,mind:2,social:1},sel:{emotion:'curved',intuition:'curved'},
+  verdict:'历经离散,仍把日子谱成曲。',motif:'古琴',color:'#5a5e7a'},
+ {name:'杜甫',era:'唐 · 诗人',el:'土',dims:{affinity:3,energy:1,mind:2},sel:{emotion:'long',health:'faint'},
+  verdict:'心里装着天下,笔下全是人间。',motif:'茅屋',color:'#6b5a3a'}];
+function matchPerson(){
+ var best=null;
+ PERSONS.forEach(function(p){
+  var s=(p.el===metrics.element?30:0),reasons=[];
+  if(p.el===metrics.element)reasons.push('同属'+p.el+'形手:'+ELDESC[p.el].split('。')[0]);
+  Object.keys(p.dims).forEach(function(d){
+   var v=scores[d];s+=p.dims[d]*(v-50)/5;
+   if(v>=65)reasons.push(DIMS[d]+' '+v+' 分突出,与'+p.name+'的'+DIMS[d]+'气质相合');});
+  Object.keys(p.sel).forEach(function(k){
+   if(sel[k]===p.sel[k]){s+=6;reasons.push(Shouxiang.LINES[k].name+'形态「'+SELNAME[sel[k]]+'」与原型设定相合');}});
+  if(!best||s>best.score)best={person:p,score:+s.toFixed(1),reasons:reasons.slice(0,3)};});
+ while(best.reasons.length<3){
+  var top=Object.keys(DIMS).sort(function(a,b){return scores[b]-scores[a];})[best.reasons.length];
+  best.reasons.push(DIMS[top]+' '+scores[top]+' 分,是你的图鉴高点');}
+ return best;}
+// ===== Canvas 通用 =====
+function rr(c,X,Y,W,H,R){c.beginPath();c.moveTo(X+R,Y);c.arcTo(X+W,Y,X+W,Y+H,R);
  c.arcTo(X+W,Y+H,X,Y+H,R);c.arcTo(X,Y+H,X,Y,R);c.arcTo(X,Y,X+W,Y,R);c.closePath();}
 function wrapText(c,text,X,Y,maxW,lh,maxLines){var line='',lines=[];
- for(var i=0;i<text.length;i++){if(c.measureText(line+text[i]).width>maxW&&line){lines.push(line);line=text[i];}
-  else line+=text[i];}
- if(line)lines.push(line);
- lines=lines.slice(0,maxLines||99);
+ for(var i=0;i<text.length;i++){if(c.measureText(line+text[i]).width>maxW&&line){lines.push(line);line=text[i];}else line+=text[i];}
+ if(line)lines.push(line);lines=lines.slice(0,maxLines||99);
  lines.forEach(function(L,i){c.fillText(L,X,Y+i*lh);});return lines.length;}
-function boxTitle(c,text,cx,Y){c.save();c.font='700 27px "Noto Serif SC",serif';
- var w=c.measureText(text).width+56;c.fillStyle='#4a3520';
- rr(0,c,cx-w/2,Y-32,w,44,8);c.fill();c.fillStyle='#f3d27a';c.textAlign='center';
- c.fillText('◇ '+text+' ◇',cx,Y);c.restore();}
-function panel(c,X,Y,W,H){c.save();rr(0,c,X,Y,W,H,10);
- c.fillStyle='rgba(255,251,238,0.62)';c.fill();
- c.strokeStyle='#8a6a3b';c.lineWidth=2;c.stroke();
- rr(0,c,X+6,Y+6,W-12,H-12,8);c.strokeStyle='rgba(138,106,59,0.45)';c.lineWidth=1;c.stroke();c.restore();}
-function drawPoster(scale,free){
- var W=1080,H=1800,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
- var c=cv.getContext('2d');c.scale(scale,scale);
- var ink='#3b2a18',brown='#6b4a26',gold='#a8822c',red='#a63a2e';
+function paperBg(c,W,H){
  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f6ecd4');g.addColorStop(.5,'#efe0c2');g.addColorStop(1,'#f3e7cd');
  c.fillStyle=g;c.fillRect(0,0,W,H);
- // 宣纸噪点(确定性伪随机)
  var seed=42;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
  c.fillStyle='rgba(150,120,70,0.10)';
- for(var i=0;i<900;i++)c.fillRect(rnd()*W,rnd()*H,2,2);
+ for(var i=0;i<800;i++)c.fillRect(rnd()*W,rnd()*H,2,2);
  c.strokeStyle='#5d4023';c.lineWidth=5;c.strokeRect(18,18,W-36,H-36);
- c.strokeStyle=gold;c.lineWidth=1.6;c.strokeRect(30,30,W-60,H-60);
- // 标题
- c.fillStyle=red;rr(0,c,58,52,52,118,6);c.fill();
+ c.strokeStyle='#a8822c';c.lineWidth=1.6;c.strokeRect(30,30,W-60,H-60);}
+function boxTitle(c,text,cx,Y){c.save();c.font='700 26px "Noto Serif SC",serif';
+ var w=c.measureText(text).width+56;c.fillStyle='#4a3520';rr(c,cx-w/2,Y-32,w,44,8);c.fill();
+ c.fillStyle='#f3d27a';c.textAlign='center';c.fillText('◇ '+text+' ◇',cx,Y);c.restore();}
+function panel(c,X,Y,W,H){c.save();rr(c,X,Y,W,H,10);c.fillStyle='rgba(255,251,238,0.62)';c.fill();
+ c.strokeStyle='#8a6a3b';c.lineWidth=2;c.stroke();c.restore();}
+function watermark(c,W,H,text){
+ c.save();c.translate(W/2,H/2);c.rotate(-0.42);
+ c.font='700 52px "Noto Serif SC",serif';c.fillStyle='rgba(140,100,40,0.20)';c.textAlign='center';
+ for(var wy=-700;wy<=700;wy+=230)c.fillText(text,0,wy);c.restore();}
+// ===== 长图图鉴 1080x1800 =====
+function drawPoster(scale,free){
+ var W=1080,H=1800,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+ var c=cv.getContext('2d');c.scale(scale,scale);paperBg(c,W,H);
+ var ink='#3b2a18',brown='#6b4a26',gold='#a8822c',red='#a63a2e',m=metrics;
+ c.fillStyle=red;rr(c,58,52,52,118,6);c.fill();
  c.fillStyle='#f7ead0';c.font='700 25px "Noto Serif SC",serif';c.textAlign='center';
  '传统文化'.split('').forEach(function(ch,i){c.fillText(ch,84,84+i*28);});
- c.fillStyle=ink;c.font='900 96px "STKaiti","KaiTi","Noto Serif SC",serif';
- c.fillText('手 相 解 析',W/2+30,128);
- c.fillStyle='#4a3520';rr(0,c,W/2-215,146,490,42,21);c.fill();
+ c.fillStyle=ink;c.font='900 88px "STKaiti","KaiTi","Noto Serif SC",serif';
+ c.fillText('掌纹性格图鉴',W/2+30,126);
+ c.fillStyle='#4a3520';rr(c,W/2-215,146,490,42,21);c.fill();
  c.fillStyle='#f3d27a';c.font='26px "Noto Serif SC",serif';
- c.fillText('· 传 统 命 理 手 相 分 析 ·',W/2+30,176);
- var eo=elementOf(),el=eo.el;
- // 左:掌纹标注图
- boxTitle(c,'掌纹标注图',298,232);
- panel(c,48,252,500,533);
- var px=64,py=268,pw=468,ph=500;
- c.save();rr(0,c,px,py,pw,ph,8);c.clip();
- c.fillStyle='#e7d7b4';c.fillRect(px,py,pw,ph);
+ c.fillText('· 传 统 文 化 科 普 · 性 格 趣 味 探 索 ·',W/2+30,176);
+ // 左:掌纹标注
+ boxTitle(c,'掌纹标注图',298,232);panel(c,48,252,500,500);
+ var px=64,py=268,pw=468,ph=468;
+ c.save();rr(c,px,py,pw,ph,8);c.clip();c.fillStyle='#e7d7b4';c.fillRect(px,py,pw,ph);
  var src=window._palmSource,tx=px,ty=py,tw=pw,th=ph;
  if(src){var s=Math.min(pw/src.width,ph/src.height);tw=src.width*s;th=src.height*s;
   tx=px+(pw-tw)/2;ty=py+(ph-th)/2;c.drawImage(src,tx,ty,tw,th);}
- // 掌框->标注坐标(左手镜像)
- var pr=metrics.palm,mirror=(sel.hand==='左手');
- function P(fx,fy){var sx=pr.x+fx*pr.w,sy=pr.y+fy*pr.h;
-  if(src){var X=tx+sx/src.width*tw,Y=ty+sy/src.height*th;}
-  else{X=px+fx*pw;Y=py+fy*ph;}
+ var pr=m.palm,mirror=(sel.hand==='左手');
+ function P(fx,fy){var sx=pr.x+fx*pr.w,sy=pr.y+fy*pr.h,X,Y;
+  if(src){X=tx+sx/src.width*tw;Y=ty+sy/src.height*th;}else{X=px+fx*pw;Y=py+fy*ph;}
   if(mirror)X=px+pw-(X-px);return[X,Y];}
- var lines=[
-  {n:'感情线',col:'#c0392b',pts:[[0.10,0.40],[0.38,0.365],[0.68,0.355],[0.90,0.375]],lab:[0.30,0.16]},
-  {n:'智慧线',col:'#2e5f8a',pts:[[0.12,0.47],[0.42,0.49],[0.72,0.525],[0.86,0.555]],lab:[0.86,0.44]},
-  {n:'生命线',col:'#b03a2e',pts:[[0.20,0.45],[0.10,0.62],[0.15,0.82],[0.30,0.96]],lab:[0.10,0.70]},
-  {n:'事业线',col:'#7a4a21',pts:[[0.50,0.95],[0.50,0.70],[0.50,0.50],[0.50,0.40]],lab:[0.72,0.66]},
-  {n:'财运线',col:'#a8822c',pts:[[0.68,0.82],[0.68,0.64],[0.68,0.48]],lab:[0.82,0.86]}];
+ var lines=[['感情线','#c0392b',[[0.10,0.40],[0.45,0.36],[0.90,0.38]],[0.30,0.15]],
+  ['智慧线','#2e5f8a',[[0.12,0.47],[0.50,0.50],[0.86,0.56]],[0.85,0.43]],
+  ['生命线','#b03a2e',[[0.20,0.45],[0.10,0.64],[0.28,0.95]],[0.12,0.70]],
+  ['事业线','#7a4a21',[[0.50,0.95],[0.50,0.66],[0.50,0.40]],[0.70,0.66]],
+  ['太阳线',gold,[[0.68,0.80],[0.68,0.60],[0.68,0.44]],[0.84,0.85]]];
  lines.forEach(function(L){
-  c.strokeStyle=L.col;c.lineWidth=4;c.lineCap='round';c.beginPath();
-  L.pts.forEach(function(p,i){var q=P(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});
-  c.stroke();
-  var anchor=P(L.pts[Math.floor(L.pts.length/2)][0],L.pts[Math.floor(L.pts.length/2)][1]);
-  var lx=px+L.lab[0]*pw,ly=py+L.lab[1]*ph;
-  if(mirror)lx=px+pw-(lx-px);
-  c.strokeStyle=L.col;c.lineWidth=1.6;c.setLineDash([5,5]);
-  c.beginPath();c.moveTo(anchor[0],anchor[1]);c.lineTo(lx,ly);c.stroke();c.setLineDash([]);
-  c.font='700 25px "Noto Serif SC",serif';var lw=c.measureText(L.n).width+24;
+  c.strokeStyle=L[1];c.lineWidth=4;c.lineCap='round';c.beginPath();
+  L[2].forEach(function(p,i){var q=P(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});c.stroke();
+  var lx=px+L[3][0]*pw,ly=py+L[3][1]*ph;if(mirror)lx=px+pw-(lx-px);
+  c.font='700 24px "Noto Serif SC",serif';var lw=c.measureText(L[0]).width+22;
   lx=Math.max(px+lw/2+4,Math.min(px+pw-lw/2-4,lx));
-  c.fillStyle=L.col;rr(0,c,lx-lw/2,ly-20,lw,40,6);c.fill();
-  c.fillStyle='#fff8ea';c.textAlign='center';c.fillText(L.n,lx,ly+9);});
+  c.fillStyle=L[1];rr(c,lx-lw/2,ly-19,lw,38,6);c.fill();
+  c.fillStyle='#fff8ea';c.textAlign='center';c.fillText(L[0],lx,ly+8);});
  c.restore();
- c.fillStyle='#7a6440';c.font='19px "Noto Serif SC",serif';c.textAlign='center';
- c.fillText('标注线按掌框分区绘制，为位置示意',298,806);
- // 右:手型特征
- boxTitle(c,'手型特征',802,232);
- panel(c,572,252,460,150);
- c.textAlign='left';c.fillStyle=ink;c.font='24px "Noto Serif SC",serif';
- var palmName=metrics.palm.aspect>0.62?'方掌':metrics.palm.aspect>0.5?'标准掌':'修长掌';
- c.fillText('· 手型：'+palmName+'（宽高比 '+metrics.palm.aspect+'）',600,300);
- c.fillText('· 指长：'+(eo.fingerAvg>=0.26?'指长而直':eo.fingerAvg>=0.20?'指长适中':'指短而有力'),600,342);
- c.fillText('· 五行：属'+el+'形手',600,384);
- c.fillStyle=EL[el].c;c.font='900 92px "STKaiti","KaiTi",serif';c.textAlign='center';
- c.fillText(el,945,378);
- // 右:五行能量
- boxTitle(c,'五行能量',802,448);
- panel(c,572,468,460,317);
- var cx=802,cy=612,R=104,order=['木','火','土','金','水'],virtue={木:'主仁',火:'主礼',土:'主信',金:'主义',水:'主智'};
- var pos=order.map(function(e,i){var a=-Math.PI/2+i*2*Math.PI/5;
-  return[cx+R*Math.cos(a),cy+R*0.92*Math.sin(a)];});
- c.strokeStyle='rgba(90,70,40,0.75)';c.lineWidth=2;
- c.beginPath();pos.forEach(function(p,i){i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);});c.closePath();c.stroke();
- c.strokeStyle='rgba(90,70,40,0.45)';
- for(var i2=0;i2<5;i2++){c.beginPath();c.moveTo(pos[i2][0],pos[i2][1]);
-  var q=pos[(i2+2)%5];c.lineTo(q[0],q[1]);c.stroke();}
- // 太极
- c.beginPath();c.arc(cx,cy,27,0,7);c.fillStyle='#f7efdb';c.fill();
- c.beginPath();c.arc(cx,cy,27,-Math.PI/2,Math.PI/2);c.fillStyle='#3b2a18';c.fill();
- c.beginPath();c.arc(cx,cy-13.5,13.5,0,7);c.fillStyle='#3b2a18';c.fill();
- c.beginPath();c.arc(cx,cy+13.5,13.5,0,7);c.fillStyle='#f7efdb';c.fill();
- c.beginPath();c.arc(cx,cy-13.5,4.5,0,7);c.fillStyle='#f7efdb';c.fill();
- c.beginPath();c.arc(cx,cy+13.5,4.5,0,7);c.fillStyle='#3b2a18';c.fill();
- c.strokeStyle=brown;c.lineWidth=1.6;c.beginPath();c.arc(cx,cy,27,0,7);c.stroke();
- order.forEach(function(e,i){var p=pos[i],big=(e===el);
-  c.beginPath();c.arc(p[0],p[1],big?34:28,0,7);c.fillStyle=EL[e].c;c.fill();
-  if(big){c.strokeStyle=gold;c.lineWidth=4;c.stroke();}
-  c.fillStyle='#fff8ea';c.font='700 '+(big?36:30)+'px "Noto Serif SC",serif';c.textAlign='center';
-  c.fillText(e,p[0],p[1]+12);
-  c.fillStyle=brown;c.font='19px "Noto Serif SC",serif';
-  var off={'木':[58,0],'火':[58,0],'土':[56,0],'金':[-56,0],'水':[-58,0]}[e];
-  c.fillText(virtue[e],p[0]+off[0],p[1]+off[1]+7);});
- c.fillStyle=ink;c.font='22px "Noto Serif SC",serif';c.textAlign='left';
- c.font='20px "Noto Serif SC",serif';c.textAlign='center';c.fillText('属'+el+'形手，'+EL[el].line,802,766);
- // 左下:主要掌纹解析
- boxTitle(c,'主要掌纹解析',298,858);
- panel(c,48,878,500,312);
- var selName={curved:'弧度大',long:'长而清晰',mid:'中等',short:'偏短',broken:'有断续',
-  fork:'末端分叉',straight:'平直',clear:'清晰直上',none:'几乎没有'};
- var lineRows=[
-  ['生命线','#b03a2e',selName[sel.life],strength(metrics.zones.life.mean),'主精力底盘，宜规律作息养护。'],
-  ['智慧线','#2e5f8a',selName[sel.head],strength(metrics.zones.head.mean),'主思维方式，宜扬长补短。'],
-  ['感情线','#c0392b',selName[sel.emotion],strength(metrics.zones.emotion.mean),'主爱的方式，宜少猜多沟通。'],
-  ['事业线','#7a4a21',selName[sel.fate],strength(metrics.zones.fate.mean),'主目标拼劲，断续者多段精彩。'],
-  ['财运线',gold,'太阳线区',strength(metrics.zones.sun.mean),'主名气偏财，宜正财为本。']];
- var yy=922;c.textAlign='left';
- lineRows.forEach(function(r){
-  c.strokeStyle=r[1];c.lineWidth=4;c.beginPath();c.moveTo(76,yy-8);c.lineTo(116,yy-8);c.stroke();
-  c.fillStyle=ink;c.font='700 23px "Noto Serif SC",serif';
-  c.fillText(r[0]+'（'+r[2]+'·'+r[3]+'）',128,yy);
-  c.font='21px "Noto Serif SC",serif';c.fillStyle='#54401f';
-  wrapText(c,r[4],128,yy+30,392,27,1);yy+=56;});
- // 右下:性格天赋
- boxTitle(c,'性格天赋与核心特质',802,858);
- panel(c,572,878,460,312);
- var trait={love:['重情重义','感情投入真诚，认定了便专一长久。'],
-  career:['目标明确','事业心强，做事有方向有推进力。'],
-  wealth:['理财有方','对钱有感觉，适合靠专业与口碑积累。'],
-  health:['行动力强','精力底盘好，执行力是你的招牌。'],
-  wisdom:['思维敏捷','学习力强，擅长把复杂问题想透。'],
-  luck:['贵人缘佳','人缘与名气运好，适合站到台前。']};
- var sorted=DIMS.slice().sort(function(a,b){return scores[b[0]]-scores[a[0]];});
- yy=922;
- sorted.slice(0,4).forEach(function(d){var t=trait[d[0]];
-  c.fillStyle=red;c.beginPath();c.arc(612,yy-8,15,0,7);c.fill();
-  c.fillStyle='#fff8ea';c.font='700 19px serif';c.textAlign='center';c.fillText('✦',612,yy-1);
-  c.textAlign='left';c.fillStyle=ink;c.font='700 23px "Noto Serif SC",serif';
-  c.fillText(t[0]+'（'+d[1]+' '+scores[d[0]]+'）',640,yy);
-  c.font='21px "Noto Serif SC",serif';c.fillStyle='#54401f';
-  wrapText(c,t[1],640,yy+30,364,27,1);yy+=56;});
- c.fillStyle=red;c.beginPath();c.arc(612,yy-8,15,0,7);c.fill();
- c.fillStyle='#fff8ea';c.font='700 19px serif';c.textAlign='center';c.fillText('✦',612,yy-1);
- c.textAlign='left';c.fillStyle=ink;c.font='700 23px "Noto Serif SC",serif';
- c.fillText('适应力强（'+el+'形手）',640,yy);
- c.font='21px "Noto Serif SC",serif';c.fillStyle='#54401f';
- wrapText(c,'顺境逆境都能快速调整。',640,yy+30,364,27,1);
- // 人生运势分析 2x2
- boxTitle(c,'人生运势分析',540,1228);
- panel(c,48,1248,984,264);
- var cells=[['career','事业运'],['wealth','财运'],['love','感情'],['health','健康']];
- cells.forEach(function(cell,i){var X=76+(i%2)*492,Y=1294+Math.floor(i/2)*124;
-  c.fillStyle=brown;c.beginPath();c.arc(X+20,Y-8,19,0,7);c.fill();
-  c.fillStyle='#f3d27a';c.font='700 21px serif';c.textAlign='center';c.fillText('✦',X+20,Y);
-  c.textAlign='left';c.fillStyle=ink;c.font='700 24px "Noto Serif SC",serif';
-  c.fillText(cell[1]+' '+scores[cell[0]]+' · '+tier(scores[cell[0]]),X+52,Y);
-  c.font='21px "Noto Serif SC",serif';c.fillStyle='#54401f';
-  wrapText(c,TEXT[cell[0]][tier(scores[cell[0]])],X+52,Y+31,408,26,3);});
- // 关键转折期时间轴
- boxTitle(c,'人生关键转折期（参考年龄段）',540,1548);
- var nodes=[['wisdom',22,'初入社会，学习积累'],['career',28,'事业突破，有转机'],
-  ['wealth',35,'财运上升，贵人相助'],['luck',43,'贵人助力，格局打开'],
-  ['love',50,'感情与财富双积累'],['health',58,'运势平稳，注重养生']];
- c.strokeStyle=gold;c.lineWidth=3;c.beginPath();c.moveTo(90,1608);c.lineTo(990,1608);c.stroke();
- nodes.forEach(function(n,i){var X=110+i*172;
-  var age=n[1]+Math.max(-3,Math.min(3,Math.round((scores[n[0]]-70)/8)));
-  c.fillStyle='#f6ecd4';c.beginPath();c.arc(X,1608,13,0,7);c.fill();
-  c.strokeStyle=brown;c.lineWidth=3;c.stroke();
-  c.fillStyle=ink;c.font='700 27px "Noto Serif SC",serif';c.textAlign='center';
-  c.fillText(age+'岁'+(i===5?'后':''),X,1590);
+ c.fillStyle='#7a6440';c.font='18px "Noto Serif SC",serif';c.textAlign='center';
+ c.fillText('标注线按掌框分区绘制，为位置示意',298,778);
+ // 右:掌型五行+判据
+ boxTitle(c,'掌型五行',802,232);panel(c,572,252,460,210);
+ c.textAlign='left';c.fillStyle=ink;c.font='23px "Noto Serif SC",serif';
+ c.fillText('属'+m.element+'形手 · 宽高比 '+m.palm.aspect,600,298);
+ c.fillText('中三指均长比 '+m.fingerAvg,600,336);
+ c.font='20px "Noto Serif SC",serif';c.fillStyle='#54401f';
+ wrapText(c,ELDESC[m.element],600,374,300,28,3);
+ c.fillStyle={木:'#3f7a3a',火:'#b04a32',土:'#9a742f',金:'#8a8578',水:'#33566e'}[m.element];
+ c.font='900 76px "STKaiti","KaiTi",serif';c.textAlign='center';c.fillText(m.element,962,388);
+ // 右:九丘
+ boxTitle(c,'九大丘位',802,502);panel(c,572,522,460,230);
+ var yy=562;c.textAlign='left';
+ Object.keys(m.mounds).forEach(function(k,i){
+  var X=596+(i%2)*228,Y=yy+Math.floor(i/2)*40;
+  c.fillStyle=ink;c.font='21px "Noto Serif SC",serif';c.fillText(m.mounds[k].name,X,Y);
+  c.fillStyle='#e3d3ac';rr(c,X+86,Y-16,86,12,6);c.fill();
+  c.fillStyle=gold;rr(c,X+86,Y-16,Math.min(86,m.mounds[k].mean/28*86),12,6);c.fill();
+  c.fillStyle=brown;c.font='19px "Noto Serif SC",serif';c.fillText(m.mounds[k].mean,X+178,Y);});
+ // 逐线解析
+ boxTitle(c,'逐线解析',298,812);panel(c,48,832,500,470);
+ yy=876;
+ Object.keys(m.lines).forEach(function(k){
+  c.textAlign='left';c.fillStyle=ink;c.font='700 21px "Noto Serif SC",serif';
+  c.fillText(m.lines[k].name,76,yy);
   c.font='20px "Noto Serif SC",serif';c.fillStyle='#54401f';
-  var parts=n[2].split('，');c.fillText(parts[0],X,1644);c.fillText(parts[1]||'',X,1668);});
- // 命理建议+落款
- var low=DIMS.slice().sort(function(a,b){return scores[a[0]]-scores[b[0]];}).slice(0,3);
- var advice={love:'感情多包容理解，沟通为本，幸福长久。',career:'事业宜专注深耕，避开频繁变动，厚积薄发。',
-  wealth:'财运以正财为主，投资宜谨慎，切忌贪多冒进。',health:'注重身体保养，规律作息，静心养性。',
-  wisdom:'多读书多复盘，智慧线越用越亮。',luck:'宜多行善积德，广结善缘，可助运势长久。'};
- panel(c,48,1678,800,72);
- c.fillStyle=red;rr(0,c,62,1688,40,52,5);c.fill();
- c.fillStyle='#f7ead0';c.font='700 21px "Noto Serif SC",serif';c.textAlign='center';
- c.fillText('命',82,1710);c.fillText('理',82,1734);
- c.textAlign='left';c.fillStyle=ink;c.font='20px "Noto Serif SC",serif';
- wrapText(c,low.map(function(d){return advice[d[0]];}).join(' '),118,1706,712,27,2);
+  c.fillText('强度'+m.lines[k].mean+'·'+strength(m.lines[k].mean)+' 自选:'+(SELNAME[sel[k]]||'—'),196,yy);
+  yy+=42;});
+ // 右:六维
+ boxTitle(c,'六维性格分布',802,812);panel(c,572,832,460,470);
+ yy=890;
+ Object.keys(DIMS).forEach(function(k){
+  c.textAlign='left';c.fillStyle=ink;c.font='700 23px "Noto Serif SC",serif';
+  c.fillText(DIMS[k],600,yy);
+  c.fillStyle='#e3d3ac';rr(c,690,yy-18,240,15,7);c.fill();
+  c.fillStyle=gold;rr(c,690,yy-18,scores[k]/100*240,15,7);c.fill();
+  c.fillStyle=brown;c.fillText(scores[k]+' '+tier(scores[k]),942,yy);
+  yy+=62;});
+ c.font='20px "Noto Serif SC",serif';c.fillStyle='#54401f';c.textAlign='left';
+ wrapText(c,'评分构成可在报告页展开查看,同图同选可复现。',600,yy+6,400,28,2);
+ // 年龄刻度+建议
+ boxTitle(c,'年龄刻度与生活建议',540,1352);panel(c,48,1372,984,300);
+ var ages=Shouxiang.ageScale(m,sel);
+ c.strokeStyle=gold;c.lineWidth=3;c.beginPath();c.moveTo(100,1462);c.lineTo(980,1462);c.stroke();
+ ages.nodes.forEach(function(n,i){var X=130+i*205;
+  c.fillStyle='#f6ecd4';c.beginPath();c.arc(X,1462,12,0,7);c.fill();
+  c.strokeStyle=brown;c.lineWidth=3;c.stroke();
+  c.fillStyle=ink;c.font='700 25px "Noto Serif SC",serif';c.textAlign='center';
+  c.fillText(n.age+'岁',X,1442);
+  c.font='19px "Noto Serif SC",serif';c.fillStyle='#54401f';
+  var parts=n.label.split('·');c.fillText(parts[0],X,1498);c.fillText(parts[1]||'',X,1522);});
+ c.textAlign='left';c.fillStyle=ink;c.font='21px "Noto Serif SC",serif';
+ wrapText(c,'建议:把最突出的一维用在工作与关系里,待开发的一维拆成小习惯;规律作息、定期活动手腕与肩颈。'
+  +ages.note+'。',76,1576,920,30,3);
  c.textAlign='center';c.fillStyle=ink;c.font='700 30px "STKaiti","KaiTi",serif';
- c.fillText('相由心生',940,1702);
- c.font='700 26px "STKaiti","KaiTi",serif';c.fillText('海棠手相',940,1740);
+ c.fillText('相由心生 · 海棠图鉴',540,1726);
  c.font='17px "Noto Serif SC",serif';c.fillStyle='#8a7450';
- c.fillText('传统手相学文化娱乐解读 · 指标来自照片线条分区与自选形态 · 不作医疗/投资/婚恋决策依据',540,1770);
- if(free){
-  var fg=c.createLinearGradient(0,980,0,H);
-  fg.addColorStop(0,'rgba(246,236,212,0)');fg.addColorStop(0.25,'rgba(246,236,212,0.92)');
-  fg.addColorStop(1,'rgba(246,236,212,0.97)');
-  c.fillStyle=fg;c.fillRect(30,980,W-60,H-1010);
-  c.save();c.translate(W/2,H/2);c.rotate(-0.42);
-  c.font='700 54px "Noto Serif SC",serif';c.fillStyle='rgba(140,100,40,0.20)';c.textAlign='center';
-  for(var wy=-700;wy<=700;wy+=230)c.fillText('海棠手相 · 完整版解锁',0,wy);
-  c.restore();
-  c.fillStyle='#4a3520';rr(0,c,W/2-330,1240,660,150,14);c.fill();
-  c.fillStyle='#f3d27a';c.font='700 36px "Noto Serif SC",serif';c.textAlign='center';
-  c.fillText('完整版长图已锁定',W/2,1300);
-  c.font='24px "Noto Serif SC",serif';c.fillStyle='#f7ead0';
-  c.fillText('输入授权码解锁，下载高清无水印 PNG',W/2,1348);}
- return cv;
-}
-function generatePoster(){
- if(!metrics)return;
+ c.fillText('传统文化科普与性格趣味探索 · 指标来自照片线条分区与自选形态 · 不作决策依据',540,1764);
+ if(free){watermark(c,W,H,'海棠图鉴 · 完整版解锁');
+  var fg=c.createLinearGradient(0,1050,0,H);
+  fg.addColorStop(0,'rgba(246,236,212,0)');fg.addColorStop(0.3,'rgba(246,236,212,0.93)');
+  fg.addColorStop(1,'rgba(246,236,212,0.97)');c.fillStyle=fg;c.fillRect(30,1050,W-60,H-1080);
+  c.fillStyle='#4a3520';rr(c,W/2-330,1260,660,140,14);c.fill();
+  c.fillStyle='#f3d27a';c.font='700 34px "Noto Serif SC",serif';c.textAlign='center';
+  c.fillText('完整版长图已锁定',W/2,1318);
+  c.font='23px "Noto Serif SC",serif';c.fillStyle='#f7ead0';
+  c.fillText('输入授权码解锁,下载高清无水印 PNG',W/2,1362);}
+ return cv;}
+// ===== 人物原型卡 1080x1350 =====
+function drawFigure(c,cx,top,p){
+ // 国风人物剪影:冠帽/发髻+长袍+纹样,按人物色与信物变化(原创示意,非肖像复刻)
+ c.save();c.translate(cx,top);
+ c.fillStyle=p.color;
+ c.beginPath();c.arc(0,0,196,0,7);c.fillStyle='rgba(255,251,238,0.55)';c.fill();
+ c.strokeStyle=p.color;c.lineWidth=4;c.stroke();
+ c.strokeStyle='rgba(168,130,44,0.5)';c.lineWidth=2;
+ for(var i=0;i<24;i++){var a=i*Math.PI/12;
+  c.beginPath();c.moveTo(Math.cos(a)*168,Math.sin(a)*168);
+  c.lineTo(Math.cos(a)*186,Math.sin(a)*186);c.stroke();}
+ // 长袍
+ c.fillStyle=p.color;c.beginPath();
+ c.moveTo(-34,-58);c.quadraticCurveTo(-118,40,-138,196);c.lineTo(138,196);
+ c.quadraticCurveTo(118,40,34,-58);c.quadraticCurveTo(0,-38,-34,-58);c.fill();
+ c.strokeStyle='rgba(247,234,208,0.85)';c.lineWidth=5;
+ c.beginPath();c.moveTo(-30,-56);c.lineTo(0,30);c.lineTo(30,-56);c.stroke();
+ c.beginPath();c.moveTo(-86,96);c.quadraticCurveTo(0,122,86,96);c.stroke();
+ // 头与冠
+ c.fillStyle='#e8c39a';c.beginPath();c.arc(0,-96,42,0,7);c.fill();
+ c.fillStyle='#2e2118';c.beginPath();c.arc(0,-118,44,Math.PI,0);c.fill();
+ if(['武则天','李清照','班昭','蔡文姬'].indexOf(p.name)>=0){
+  c.beginPath();c.arc(0,-152,20,0,7);c.fill();
+  c.strokeStyle='#a8822c';c.lineWidth=4;
+  c.beginPath();c.moveTo(-52,-138);c.lineTo(52,-138);c.stroke();}
+ else{rr(c,-34,-168,68,34,8);c.fill();
+  c.fillRect(-64,-142,26,10);c.fillRect(38,-142,26,10);}
+ // 信物字牌
+ c.fillStyle='#f7ead0';rr(c,74,58,86,44,8);c.fill();
+ c.strokeStyle='#a8822c';c.lineWidth=2;rr(c,74,58,86,44,8);c.stroke();
+ c.fillStyle='#3b2a18';c.font='700 25px "Noto Serif SC",serif';c.textAlign='center';
+ c.fillText(p.motif,117,88);
+ c.restore();}
+function drawCard(scale,free){
+ var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+ var c=cv.getContext('2d');c.scale(scale,scale);paperBg(c,W,H);
+ var ink='#3b2a18',gold='#a8822c',red='#a63a2e',p=person.person;
+ c.textAlign='center';c.fillStyle=ink;
+ c.font='700 34px "Noto Serif SC",serif';c.fillText('你 最 像 古 代 哪 个 人',W/2,96);
+ drawFigure(c,W/2,356,p);
+ c.font='900 104px "STKaiti","KaiTi","Noto Serif SC",serif';c.fillStyle=ink;
+ c.fillText(p.name,W/2,700);
+ c.font='28px "Noto Serif SC",serif';c.fillStyle='#6b4a26';
+ c.fillText(p.era+' · 属'+metrics.element+'形手',W/2,748);
+ c.fillStyle='#4a3520';rr(c,W/2-400,782,800,84,12);c.fill();
+ c.fillStyle='#f3d27a';c.font='700 33px "STKaiti","KaiTi",serif';
+ wrapText(c,'「'+p.verdict+'」',W/2,836,740,42,1);
+ boxTitle(c,'匹配理由',W/2,940);panel(c,110,960,860,168);
+ c.textAlign='left';c.fillStyle=ink;c.font='23px "Noto Serif SC",serif';
+ person.reasons.forEach(function(r,i){wrapText(c,(i+1)+'. '+r,146,1004+i*44,790,32,1);});
+ // 六维小图
+ var keys=Object.keys(DIMS),yy=1172;
+ keys.forEach(function(k,i){var X=120+(i%3)*320,Y=yy+Math.floor(i/3)*58;
+  c.textAlign='left';c.fillStyle=ink;c.font='700 21px "Noto Serif SC",serif';
+  c.fillText(DIMS[k],X,Y);
+  c.fillStyle='#e3d3ac';rr(c,X+64,Y-15,150,12,6);c.fill();
+  c.fillStyle=gold;rr(c,X+64,Y-15,scores[k]/100*150,12,6);c.fill();
+  c.fillStyle='#6b4a26';c.fillText(scores[k],X+222,Y);});
+ c.textAlign='center';c.font='17px "Noto Serif SC",serif';c.fillStyle='#8a7450';
+ c.fillText('人物原型为性格趣味匹配 · 判语原创 · 传统文化科普,不作决策依据',W/2,1312);
+ if(free)watermark(c,W,H,'海棠图鉴 · 完整版解锁');
+ return cv;}
+function generatePoster(){if(!metrics)return;
  posterCanvas=unlocked?drawPoster(2,false):drawPoster(1,true);
- var img=document.getElementById('posterImg');
- img.src=posterCanvas.toDataURL('image/png');img.style.display='block';
- document.getElementById('posterDl').disabled=false;
- document.getElementById('posterNote').textContent=unlocked?
-  '完整版高清长图（2160×3600），点下载保存 PNG。':
-  '免费预览版（带水印、下半部分锁定）。输入授权码解锁后自动生成高清无水印版。';
-}
+ var img=document.getElementById('posterImg');img.src=posterCanvas.toDataURL('image/png');img.style.display='block';
+ document.getElementById('posterDl').disabled=false;dlNote();}
+function generateCard(){if(!metrics)return;
+ cardCanvas=unlocked?drawCard(2,false):drawCard(1,true);
+ var img=document.getElementById('cardImg');img.src=cardCanvas.toDataURL('image/png');img.style.display='block';
+ document.getElementById('cardDl').disabled=false;dlNote();}
+function dlNote(){document.getElementById('dlNote').textContent=unlocked?
+ '完整版高清无水印(长图2160×3600 / 人物卡2160×2700),点下载保存 PNG。':
+ '免费版带水印。输入授权码解锁后自动生成高清无水印版。';}
+function download(cv,name){if(!cv)return;var a=document.createElement('a');
+ a.download=name;a.href=cv.toDataURL('image/png');a.click();}
 document.getElementById('posterBtn').onclick=generatePoster;
-document.getElementById('posterDl').onclick=function(){
- if(!posterCanvas)return;
- var a=document.createElement('a');a.download='手相解析-海棠手相.png';
- a.href=posterCanvas.toDataURL('image/png');a.click();};
-
-if(new URLSearchParams(location.search).get('demo')){document.getElementById('demo').click();generatePoster();}
+document.getElementById('cardBtn').onclick=generateCard;
+document.getElementById('posterDl').onclick=function(){download(posterCanvas,'掌纹性格图鉴-长图.png');};
+document.getElementById('cardDl').onclick=function(){download(cardCanvas,'最像古代哪个人-'+(person?person.person.name:'')+'.png');};
+if(new URLSearchParams(location.search).get('demo')){
+ document.getElementById('demo').click();generatePoster();generateCard();}
 </script></body></html>
